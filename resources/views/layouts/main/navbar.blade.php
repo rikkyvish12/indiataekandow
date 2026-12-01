@@ -64,23 +64,6 @@
         </ul>
       </li>
       
-      <li class="nav-item drop-down"> <a href="{{url('/individual')}}">JOIN TFI</a>
-        <ul>
-           <li><a href="{{url('/individual')}}">As an Individual</a></li>
-           <li><a href="{{url('/sponsor')}}">As a Sponsor/Partner</a></li>
-           <li><a href="{{url('/acadmey')}}">As a Club Acadmey</a></li>
-           <li><a href="{{url('/district_tfi')}}">As a District Taekwondo Asso.</a></li>
-           <li><a href="{{url('/as_a_state_assoc')}}">Guidelines</a></li>
-           {{-- <li><a href="{{url('/volunteer')}}">Be a Volunteer</a></li> --}}
-
-
-         {{-- <li><a href="news-details.html">As an Athlete</a></li>
-         <li><a href="news-details.html">As an Official</a></li>
-         <li><a href="news-details.html">As a Volunteer With India TFI</a></li> --}}
-
-         <!-- <li><a href="news-details.html">State TFI Association</a></li> -->
-       </ul>
-     </li>
 
 
 
