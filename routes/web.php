@@ -551,3 +551,15 @@ Route::post('/updateSelectedVideoAlbumYoutubeLinks',[App\Http\Controllers\Admin\
     // Route::resource('video_gallery', VideoController::class);
  });
 //End of Association admin routes
+// Shows the visitor's internet IP as seen by the server (works during maintenance)
+Route::get('/my-ip', function (Illuminate\Http\Request $request) {
+    $ip = App\Http\Middleware\PreventRequestsDuringMaintenance::publicIp($request);
+    $allowed = in_array($ip, config('app.maintenance_allowed_ips', []), true);
+    return response()->json(['your_internet_ip' => $ip, 'allowed_during_maintenance' => $allowed,
+        'connection_ip' => $request->server('REMOTE_ADDR'),
+        'proxy_headers' => array_filter([
+            'CF-Connecting-IP' => $request->header('CF-Connecting-IP'),
+            'X-Real-IP' => $request->header('X-Real-IP'),
+            'X-Forwarded-For' => $request->header('X-Forwarded-For'),
+        ])]);
+});
