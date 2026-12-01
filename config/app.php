@@ -41,6 +41,12 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    // IPs that can view the full site during maintenance mode, e.g. "1.2.3.4,5.6.7.8"
+    'maintenance_allowed_ips' => array_filter(array_map('trim', explode(',', env('MAINTENANCE_ALLOWED_IPS', '')))),
+
+    // Set true only if the site is behind Cloudflare / load balancer / proxy
+    'maintenance_trust_proxy_headers' => (bool) env('MAINTENANCE_TRUST_PROXY_HEADERS', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application URL
