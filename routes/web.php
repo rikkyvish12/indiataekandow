@@ -71,16 +71,6 @@ Route::get('/antidoping',[App\Http\Controllers\MainPagesController::class, 'anti
 Route::get('/contact',[App\Http\Controllers\MainPagesController::class, 'contact']);
 // Route::get('education/{educationName}',[App\Http\Controllers\MainPagesController::class, 'education']);
 Route::get('/education',[App\Http\Controllers\MainPagesController::class, 'education']);
-// Route::get('join_tfi/',[App\Http\Controllers\MainPagesController::class, 'joinTFI']);
-Route::get('/individual',[App\Http\Controllers\MainPagesController::class, 'individual']);
-Route::get('/sponsor',[App\Http\Controllers\MainPagesController::class, 'sponsor']);
-Route::get('/acadmey',[App\Http\Controllers\MainPagesController::class, 'acadmey']);
-
-Route::get('/district_tfi',[App\Http\Controllers\MainPagesController::class, 'districtTFI']);
-Route::get('/as_a_state_assoc',[App\Http\Controllers\MainPagesController::class, 'asAstateAssoc']);
-Route::get('/volunteer',[App\Http\Controllers\MainPagesController::class, 'volunteer']);
-
-Route::post('/tfiSendEmail', [App\Http\Controllers\MainPagesController::class, 'sendEmail'])->name('tfiSendEmail');
 
 Route::get('/results',[App\Http\Controllers\MainPagesController::class, 'results']);
 
