@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Under Maintenance | Taekwondo Federation of India</title>
+  <title>Under Maintenance | Indiataekwondo</title>
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
     :root{--red:#e63946;--blue:#3a86ff;--bg1:#0d0b1f;--bg2:#241b4b}
@@ -69,7 +69,7 @@
     <p class="small">Work in progress&hellip;</p>
 
     <div class="footer">
-      <strong>TAEKWONDO FEDERATION OF INDIA</strong><br>
+      <strong>Indiataekwondo</strong><br>
       &copy; {{ date('Y') }} All rights reserved.
     </div>
   </main>

@@ -161,7 +161,7 @@ Home
             <div class="row">
                 <div class="col-md-12">
                     <div class="section-title">
-                        <h2>About Taekwondo Federation Of India</h2>
+                        <h2>About Indiataekwondo</h2>
                     </div>
                 </div>
             </div>
