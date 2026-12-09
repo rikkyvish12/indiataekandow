@@ -110,7 +110,26 @@ body.cine .mobile-nav li.uid-register > a {
   background: linear-gradient(90deg, var(--red), var(--saffron));
   color: #fff !important; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
 }
-body.cine .mobile-nav-toggle i { color: #fff !important; }
+body.cine .mobile-nav-toggle {
+  background: rgba(14, 14, 21, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 10px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: background .25s ease, border-color .25s ease, transform .2s ease;
+}
+body.cine .mobile-nav-toggle:hover,
+body.cine.mobile-nav-active .mobile-nav-toggle {
+  background: linear-gradient(135deg, var(--red), var(--saffron)) !important;
+  border-color: transparent !important;
+}
+body.cine .mobile-nav-toggle i {
+  color: #fff !important;
+  font-size: 19px;
+  line-height: 1;
+}
 
 /* ---------- Footer ---------- */
 body.cine footer, body.cine .footer-three {
