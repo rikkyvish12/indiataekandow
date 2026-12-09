@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use DB;
 use App\Models\Events;
 class AppServiceProvider extends ServiceProvider
@@ -43,6 +44,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(Router $router)
     {
+        if (
+            request()->header('X-Forwarded-Proto') === 'https'
+            || !in_array(request()->getHost(), ['127.0.0.1', 'localhost'], true)
+        ) {
+            URL::forceScheme('https');
+        }
         Schema::defaultStringLength(191);
         view()->share('no', '1');
         view()->share('no1', '1');

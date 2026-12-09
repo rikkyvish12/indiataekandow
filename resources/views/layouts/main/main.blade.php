@@ -41,8 +41,23 @@ background: #e81f3e;
 color: #fff;
 }
 </style>
+<!-- Cinematic theme -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=3">
 </head>
-<body>
+<body class="cine {{ \Request::is('/') ? 'cine-home' : '' }}">
+@if(\Request::is('/'))
+<div class="cine-loader" aria-hidden="true">
+  @if(!empty($defaults) && !empty($defaults->logo))
+    <img class="ld-logo" src="{{ $defaults->logo }}" alt="India Taekwondo">
+  @endif
+  <div class="ld-mark">@foreach(str_split('INDIA TAEKWONDO') as $ch)<span>{!! $ch === ' ' ? '&nbsp;' : e($ch) !!}</span>@endforeach</div>
+  <div class="ld-bar"><i></i></div>
+</div>
+@endif
+<div class="cine-cursor" aria-hidden="true"></div>
 <!--Wrapper Start-->
 <div class="wrapper gray-bg">
 
@@ -109,12 +124,12 @@ color: #fff;
     <!--Logo + Navbar Start-->
     <div class="logo-navbar">
       <div class="container">
-        <div class="row">
+        <div class="row align-items-center">
           <div class="col-md-2 col-sm-5">
             @if ($defaults)
-            <div><a href="{{ url('/') }}"><img src="{{ $defaults->logo }}" style="width: 150px" alt="TFI" class="mt-1"></a></div>
+            <div><a href="{{ url('/') }}"><img src="{{ $defaults->logo }}" style="width: 150px" alt="India Taekwondo" class="mt-1"></a></div>
             @else
-            <div><a href="{{ url('/') }}"><img src="" style="width: 75px" alt="TFI" class="mt-1"></a></div>
+            <div><a href="{{ url('/') }}"><img src="" style="width: 75px" alt="India Taekwondo" class="mt-1"></a></div>
             @endif
           </div>
           <div class="col-md-10 col-sm-7">

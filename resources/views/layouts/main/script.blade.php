@@ -74,3 +74,13 @@ $('#addCommitteeMembersToFinalObjectButton').trigger('click');
 
 
 </script>
+
+<!-- Cinematic engine -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+@if(\Request::is('/'))
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="{{ url('js/hero3d.js') }}?v=1"></script>
+@endif
+<script src="{{ url('js/cinematic.js') }}?v=1"></script>

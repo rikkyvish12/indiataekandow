@@ -27,7 +27,7 @@ Athlete Ranking |
       <div class="container">
         <div class="row">
           <div class="col-md-12">
-            <h2 class="team-main-title">TFI Players</h2>
+            <h2 class="team-main-title">India Taekwondo Players</h2>
           </div>
           <!--Team Box Start-->
           <div class="col-lg-3 col-md-6">

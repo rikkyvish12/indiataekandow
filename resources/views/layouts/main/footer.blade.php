@@ -25,7 +25,7 @@
           @if ($profile)
           <div class="col-lg-4 col-sm-6">
             <div class="footer-widget about-widget">
-              <h4 class="text-dark">About {{ $profile->title }}</h4>
+              <h4 class="text-dark">About {{ str_ireplace('Indiataekwondo', 'India Taekwondo', $profile->title) }}</h4>
               <p class="a-tfi"> {{ $profile->smallDescription }}</p>
               <a href="{{ url('taekwondo') }}" class="read-about">More About</a>
             </div>
@@ -144,9 +144,9 @@
           </div>
           <div class="col-md-4">
             @if ($defaults)
-            <div class="flogo"> <a href="{{ url('/') }}"><img src="{{ $defaults->logo }}" alt="TFI" style="width: 50px"></a> </div>
+            <div class="flogo"> <a href="{{ url('/') }}"><img src="{{ $defaults->logo }}" alt="India Taekwondo" style="width: 50px"></a> </div>
             @else
-            <div class="flogo"> <a href="{{ url('/') }}"><img src="" alt="TFI" style="width: 50px"></a> </div>
+            <div class="flogo"> <a href="{{ url('/') }}"><img src="" alt="India Taekwondo" style="width: 50px"></a> </div>
             @endif
           </div>
           <div class="col-md-4">
@@ -159,7 +159,7 @@
     <button onclick="myFunction()" id="launch_toast_1" style="display:none" >Show Toast</button>
                 <!-- <div id="toast" style="display:none" >
                        <div id="img">
-                         TFI
+                         India Taekwondo
                        </div>
                        <div id="mail_details">
                               Mail has been successfully sent, will get back to you soon..

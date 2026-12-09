@@ -45,11 +45,13 @@
                         @foreach ($governance as $item)
                         <tr>
                           <td>{{ $no++ }}</td>
-                          <td>{{ $item->name }}</td>
-                          <td>{{ $item->designation }}</td>
+                          <td>{{ str_ireplace('STRUCRURE', 'STRUCTURE', $item->name) }}</td>
+                          <td>{{ str_ireplace('STRUCRURE', 'STRUCTURE', $item->designation) }}</td>
                           <td>
-                            <a target="_blank" href="{{ $item->image }}">
-                            <img src="{{ $item->image}}" alt="image" style="width: 50px;height:50px" /></a>
+                            <a target="_blank" rel="noopener noreferrer" href="{{ $item->image }}" title="Click to view full resolution image">
+                              <img src="{{ $item->image }}" alt="{{ str_ireplace('STRUCRURE', 'STRUCTURE', $item->name) }}" style="width: 160px; height: auto; max-height: 120px; object-fit: contain; border-radius: 6px; border: 1px solid #e2e6ef; display: block;" />
+                              <small style="display: inline-block; margin-top: 4px; font-size: 11px; color: #e81f3e;">View full size</small>
+                            </a>
                           </td>
                        </tr>
                         @endforeach

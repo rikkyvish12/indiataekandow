@@ -94,6 +94,7 @@
       </li>
 
       <li class="nav-item"> <a href="{{ url('contact') }}">Contact Us</a></li>
+      <li class="nav-item uid-register"> <a href="https://portal.indiataekwondo.com/register" target="_blank" rel="noopener noreferrer">UID Registration</a></li>
       {{-- <li class="nav-item buy-ticket"> <a href="index-two.html#">Buy Tickets</a> </li> --}}
     </ul>
   </nav>

@@ -527,6 +527,27 @@ li.acctount-btn {
 	background: #7c859a;
 	color: #fff;
 }
+.logo-navbar .nav-item.uid-register {
+	margin: 0 0 0 12px;
+	padding: 0;
+	clear: none;
+}
+.logo-navbar .nav-item.uid-register a {
+	background: #e81f3e;
+	color: #fff;
+	line-height: 36px;
+	padding: 0 18px;
+	border-radius: 999px;
+	margin-top: 27px;
+	font-weight: 700;
+}
+.logo-navbar .nav-item.uid-register a:after {
+	display: none;
+}
+.logo-navbar .nav-item.uid-register a:hover {
+	background: #c81632;
+	color: #fff;
+}
 .main-header.white-header .logo-navbar {
 	background: #fff;
 }

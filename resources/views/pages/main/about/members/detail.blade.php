@@ -23,7 +23,7 @@
         <div class="col-md-6 col-sm-6">
           <div class="player-box" style="width:100%;height: 300px;">
             <div class="player-thumb">
-             <img src="{{ $association->presidentPhoto }}" alt=" TFI" style="width: 250px;height: 300px;"></div>
+             <img src="{{ $association->presidentPhoto }}" alt="India Taekwondo" style="width: 250px;height: 300px;"></div>
              <div class="player-txt">
               <h3>{{ $association->presidentName }}</h3>
               <strong class="player-desi"> President |  {{$association->name}} </strong>
@@ -40,7 +40,7 @@
         <div class="col-md-6 col-sm-6">
           <div class="player-box" style="width:100%;height: 300px;">
             <div class="player-thumb">
-            <img src="{{ $association->secretaryPhoto }}" alt=" TFI" style="width: 250px;height: 300px;"></div>
+            <img src="{{ $association->secretaryPhoto }}" alt="India Taekwondo" style="width: 250px;height: 300px;"></div>
             <div class="player-txt">
               <h3>{{$association->secretaryName}} </h3>
               <strong class="player-desi"> Secretary |   {{$association->name}}  </strong>

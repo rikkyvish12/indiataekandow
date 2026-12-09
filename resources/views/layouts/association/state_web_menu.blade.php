@@ -1,5 +1,5 @@
 <ul id="menu-main-navigation-1" class="sf-menu">
-    <li class="menu-item menu-item-has-children"><a href="{{ url('/') }}">TFI Home</a></li>
+    <li class="menu-item menu-item-has-children"><a href="{{ url('/') }}">India Taekwondo Home</a></li>
     <li class="menu-item bigslam-normal-menu {{ ($page_name == 'home') ? 'current-menu-item' : '' }}"  ><a href="{{ url('state/'.$assoc_id.'/'.$assoc_name) }}"> Home</a></li>
     <li class="menu-item menu-item-has-children bigslam-normal-menu {{ ($page_name == 'about') ? 'current-menu-item' : '' }}">
         <a href="#" class="sf-with-ul-pre">About</a>
@@ -46,10 +46,10 @@
             <li class="menu-item" data-size="60"><a href="{{url('/events/other_event')}}">Other Events</a></li>
         </ul>
     </li>
-    <li class="menu-item menu-item-has-children bigslam-normal-menu"><a href="#" class="sf-with-ul-pre">TFI</a>
+    <li class="menu-item menu-item-has-children bigslam-normal-menu"><a href="#" class="sf-with-ul-pre">India Taekwondo</a>
         <ul class="sub-menu">
             <li class="menu-item" data-size="60"><a href="{{ url('/rulesandregulations') }}">Rules And Regulations</a></li>
-            {{-- <li class="menu-item" data-size="60"><a href="player-list-gallery.html">TFI Tent</a></li> --}}
+            {{-- <li class="menu-item" data-size="60"><a href="player-list-gallery.html">India Taekwondo Tent</a></li> --}}
         </ul>
     </li>
     <li class="menu-item menu-item-has-children bigslam-normal-menu {{ ($page_name == 'media') ? 'current-menu-item' : '' }}"><a  class="sf-with-ul-pre">Media</a>

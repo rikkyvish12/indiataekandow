@@ -221,7 +221,7 @@
 
 @endsection
 
-  <!-- The Join TFI Modal -->
+  <!-- The Join India Taekwondo Modal -->
   <div class="modal " id="errorModal" >
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -239,7 +239,7 @@
       </div>
     </div>
   </div>
-<!-- End of Join TFI Modal -->
+<!-- End of Join India Taekwondo Modal -->
 
 
 

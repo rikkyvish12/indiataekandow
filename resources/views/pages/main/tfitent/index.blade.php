@@ -1,15 +1,15 @@
 @extends('main')
 @section('title')
-TFI TENT |
+India Taekwondo Tent |
 @endsection
 @section('content')
 <!--Main Slider Start-->
 <div class="inner-banner-header wf100 default-banner">
-   <h1 data-generated="TFI TENT">TFI TENT</h1>
+   <h1 data-generated="India Taekwondo Tent">India Taekwondo Tent</h1>
    <div class="gt-breadcrumbs">
       <ul>
          <li> <a href="http://127.0.0.1:8001"> <i class="fas fa-home"></i> Home </a> </li>
-         <li> <a href="{{ url('/tfitent') }}" class="active"> TFI TENT </a> </li>
+         <li> <a href="{{ url('/tfitent') }}" class="active"> India Taekwondo Tent </a> </li>
       </ul>
    </div>
 </div>
@@ -30,7 +30,7 @@ TFI TENT |
                            <table>
                               <thead>
                                  <tr>
-                                    <th>TFI TENT</th>
+                                    <th>India Taekwondo Tent</th>
                                  </tr>
                               </thead>
                               <tbody>
@@ -50,7 +50,7 @@ TFI TENT |
                                     <td><a href="#">Awards & Honorured</a></td>
                                  </tr>
                                  <tr>
-                                    <td><a href="#">TFI Hall of Fame</a></td>
+                                    <td><a href="#">India Taekwondo Hall of Fame</a></td>
                                  </tr>
                                  <tr>
                                     <td><a href="#">Anti-Doping</a></td>
