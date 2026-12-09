@@ -41,23 +41,13 @@ background: #e81f3e;
 color: #fff;
 }
 </style>
-<!-- Cinematic theme -->
+<!-- Sports athletic theme -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=6">
 </head>
 <body class="cine {{ \Request::is('/') ? 'cine-home' : '' }}">
-@if(\Request::is('/'))
-<div class="cine-loader" aria-hidden="true">
-  @if(!empty($defaults) && !empty($defaults->logo))
-    <img class="ld-logo" src="{{ $defaults->logo }}" alt="India Taekwondo">
-  @endif
-  <div class="ld-mark">@foreach(str_split('INDIA TAEKWONDO') as $ch)<span>{!! $ch === ' ' ? '&nbsp;' : e($ch) !!}</span>@endforeach</div>
-  <div class="ld-bar"><i></i></div>
-</div>
-@endif
-<div class="cine-cursor" aria-hidden="true"></div>
 <!--Wrapper Start-->
 <div class="wrapper gray-bg">
 
@@ -90,6 +80,7 @@ color: #fff;
 
   <!--Header Start-->
   <header id="main-header" class="main-header white-header">
+    <div class="tkd-tricolor-bar" aria-hidden="true"><span></span><span></span><span></span></div>
     <!--topbar-->
     <div class="topbar">
       <div class="container">
