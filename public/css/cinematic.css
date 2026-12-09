@@ -157,12 +157,15 @@ body.cine .main-nav > ul > li:hover > a::after {
 
 /* UID Registration Sign Up CTA in Navbar */
 body.cine .main-nav > ul > li.uid-register {
-  margin-left: 10px;
+  margin: 0 0 0 12px !important;
+  display: flex;
+  align-items: center;
 }
 body.cine .main-nav > ul > li.uid-register > a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin: 0 !important;
   line-height: 1;
   padding: 11px 18px;
   border-radius: 6px;
