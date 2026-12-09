@@ -27,3 +27,4 @@ error_log
 .DS_Store
 .aichain.json
 .~lock.*
+AGENT.md

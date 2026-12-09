@@ -41,7 +41,7 @@ class GovernanceController extends Controller
             'position' => 'required|unique:governances,position',
             'designation' => 'required',
             'name' => 'required',
-            'profileImage' =>'required|dimensions:min_width=345,min_height=245,max_width=355,max_height=255'
+            'profileImage' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120'
           
         ]);
         if ($validator->fails()) {
@@ -114,7 +114,7 @@ class GovernanceController extends Controller
             'position' => 'required|unique:governances,position,'.$id.',id', 
             'designation' => 'required',
             'name' => 'required',
-            'profileImage' =>'dimensions:min_width=345,min_height=245,max_width=355,max_height=255'
+            'profileImage' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120'
           
         ]);
         if ($validator->fails()) {

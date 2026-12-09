@@ -44,7 +44,7 @@
                                         <small class="text-danger">{{ $errors->first('profileImage') }}</small>
                                         <div class="custom-file mb-4">
                                             <input type="file" class="custom-file-input" id="imgInp" name="profileImage" accept="image/*" style="cursor:pointer"  {{ $errors->has('profileImage') ? 'autofocus' : '' }}>
-                                            <label class="custom-file-label" for="customFile" style="cursor:pointer">Choose Profile Image file <span class="text-danger "  style="font-size:16pt;display: inline;">*</span>:<span style="color:#EDE04D"> ( Standard image resolution to be used : approx 350X250 ) </span></label>
+                                            <label class="custom-file-label" for="customFile" style="cursor:pointer">Choose Profile Image file <span class="text-danger "  style="font-size:16pt;display: inline;">*</span>:<span style="color:#EDE04D"> ( High-resolution JPG, PNG, or WebP recommended, max 5MB ) </span></label>
                                             <br><br>
                                             <img src="{{ $member->image }}" id="gImg" style="max-width: 40%" alt="">
                                         </div>

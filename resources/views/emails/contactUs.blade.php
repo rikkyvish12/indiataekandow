@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>Welcome to TFI</title>
+    <title>Welcome to India Taekwondo</title>
     <style>
         #tfi_table {
             font-family: Arial, Helvetica, sans-serif;

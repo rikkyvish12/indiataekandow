@@ -194,8 +194,8 @@
                                             <textarea class="form-control" id="taekwondo" name="taekwondo" placeholder="taekwondo" rows="3" required>{{$taekwondo->Taekwondo}}</textarea>
                                         </div>
                                         <div class="form-group">
-                                            <p>Modern Indiataekwondo</p>
-                                            <textarea class="form-control" id="t_f_i" name="t_f_i" placeholder="Modern Indiataekwondo" rows="3" required>{{taekwondo->t_f_i}}</textarea>
+                                            <p>India Taekwondo</p>
+                                            <textarea class="form-control" id="t_f_i" name="t_f_i" placeholder="India Taekwondo" rows="3" required>{{taekwondo->t_f_i}}</textarea>
                                         </div>
                                         <div class="form-group">
                                             <p>Swimming</p>

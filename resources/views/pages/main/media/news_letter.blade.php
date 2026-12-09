@@ -30,7 +30,7 @@
             <div class="news-large-post">
             <div class="post-txt">
                <div class="contact-form">
-                  <h2>Please enter your email below to stay updated about <br> Modern Indiataekwondo</h2>
+                  <h2>Please enter your email below to stay updated about <br> India Taekwondo</h2>
                   <ul class="form-row">
                      <li class="full-col">
                         <input type="text" class="form-control" placeholder="Enter your email address here">

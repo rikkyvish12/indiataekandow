@@ -146,7 +146,7 @@
         <li class="menu single-menu">
             <a href="starter_kit_blank_page.html#menu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle autodroprown">
                 <div class="">
-                    <span>TFI Tent</span>
+                    <span>India Taekwondo Tent</span>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </a>
@@ -168,7 +168,7 @@
                     </ul>
                 </li> -->
                 <li><a href="{{ route('admin.award.index') }}"> Awards & Honorured </a></li>
-                <li><a href="{{ route('admin.halloffame.index') }}"> TFI Hall of Fame </a></li>
+                <li><a href="{{ route('admin.halloffame.index') }}"> India Taekwondo Hall of Fame </a></li>
                 <li><a href="{{ route('admin.antidoping.index') }}"> Anti-Doping </a></li>
 
                 {{-- <li><a href="{{ url('awards_and_honorured') }}">Be a volunteer with India Taekwondo</a></li>

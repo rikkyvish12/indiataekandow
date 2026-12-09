@@ -1,5 +1,5 @@
 <ul id="menu-main-navigation-1" class="sf-menu">
-    <li class="menu-item menu-item-home  bigslam-normal-menu "><a href="{{ url('/') }}">TFI Home</a></li>
+    <li class="menu-item menu-item-home  bigslam-normal-menu "><a href="{{ url('/') }}">India Taekwondo Home</a></li>
 
     <li class="menu-item menu-item-home bigslam-normal-menu {{( $page_name == 'home') ? 'current-menu-item':'' }}"><a href="{{ url('events/'.$event->id.'/'.$event_name) }}">Home</a></li>
     <li class="menu-item menu-item-has-children bigslam-normal-menu {{( $page_name == 'media') ? 'current-menu-item':'' }}"><a href="#" class="sf-with-ul-pre">Media</a>
