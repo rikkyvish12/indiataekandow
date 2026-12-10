@@ -76,4 +76,4 @@ $('#addCommitteeMembersToFinalObjectButton').trigger('click');
 </script>
 
 <!-- Sports theme UI interactions -->
-<script src="{{ url('js/cinematic.js') }}?v=5"></script>
+<script src="{{ url('js/cinematic.js') }}?v=12"></script>

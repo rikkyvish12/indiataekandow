@@ -6,101 +6,163 @@ Home
 @section('content')
 <div class="main-content tkd-home">
 
-    {{-- ================= HERO ACTION SLIDER ================= --}}
+    {{-- ================= MODERN LIGHT OLYMPIC SPORTS HERO ================= --}}
     <section class="tkd-hero" id="top" aria-label="Featured Taekwondo Highlights">
-        <div class="tkd-hero-slides">
-            @forelse ($sliders as $i => $item)
-                <div class="tkd-slide {{ $i == 0 ? 'active' : '' }}"
-                     style="background-image:url('{{ $item->backgroundImage }}')"
-                     data-desc="{{ strip_tags($item->description) }}"
-                     data-url="{{ $item->url }}"
-                     data-btn="{{ $item->linkButtonText }}"></div>
-            @empty
-                <div class="tkd-slide active"
-                     style="background-image:url('{{ asset('storage/main/sliders/slider_2.jpg') }}')"
-                     data-desc="Official national governing body for Olympic Taekwondo in India — developing champions from grassroots dojangs to the global podium."
-                     data-url="{{ url('taekwondo') }}"
-                     data-btn="Explore Taekwondo"></div>
-            @endforelse
+        <div class="tkd-hero-bg-art" aria-hidden="true">
+            <div class="tkd-orb tkd-orb-red"></div>
+            <div class="tkd-orb tkd-orb-blue"></div>
+            <svg class="tkd-court-lines" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <polygon points="980,40 1240,40 1370,220 1240,460 980,460 850,220" stroke="rgba(21,96,216,0.08)" stroke-width="2" fill="none"/>
+                <polygon points="1015,85 1205,85 1305,220 1205,415 1015,415 915,220" stroke="rgba(217,30,54,0.08)" stroke-width="1.5" fill="none"/>
+                <line x1="0" y1="540" x2="1440" y2="120" stroke="rgba(15,31,61,0.04)" stroke-width="1.5"/>
+            </svg>
         </div>
-        <div class="tkd-hero-scrim" aria-hidden="true"></div>
 
-        <div class="tkd-hero-content">
-            <div class="container">
-                <div class="tkd-hero-box">
+        <div class="container position-relative">
+            <div class="tkd-hero-grid">
+                <div class="tkd-hero-box" data-reveal>
                     <div class="tkd-hero-badge">
-                        <span class="tkd-badge-dot"></span>
+                        <span class="tkd-live-dot"></span>
                         <span>Official Member National Association · World Taekwondo</span>
                     </div>
                     <h1 class="tkd-hero-title">
-                        INDIA <span class="accent-red">TAEKWONDO</span>
+                        Empowering <span class="tkd-text-gradient">India Taekwondo</span> Champions
                     </h1>
                     <p class="tkd-hero-sub" id="heroSub">
-                        {{ count($sliders) && trim(strip_tags($sliders[0]->description)) !== '' ? \Illuminate\Support\Str::limit(strip_tags($sliders[0]->description), 170) : 'Courtesy. Integrity. Perseverance. Self-Control. Indomitable Spirit. Building India’s next generation of Olympic Taekwondo champions.' }}
+                        {{ count($sliders) && trim(strip_tags($sliders[0]->description)) !== '' ? \Illuminate\Support\Str::limit(strip_tags($sliders[0]->description), 175) : 'Official national governing body for Olympic Taekwondo in India — nurturing athletes, coaches, and referees from grassroots dojangs to the global podium.' }}
                     </p>
                     <div class="tkd-hero-actions">
                         <a href="https://portal.indiataekwondo.com/register" target="_blank" rel="noopener noreferrer" class="tkd-btn tkd-btn-primary">
-                            <i class="fas fa-id-card"></i> UID Registration
+                            <i class="fas fa-id-card"></i>
+                            <span>UID Registration</span>
+                            <i class="fas fa-arrow-right tkd-btn-arrow"></i>
                         </a>
                         <a id="heroLink"
                            href="{{ count($sliders) && $sliders[0]->url ? $sliders[0]->url : url('/events/national_event') }}"
-                           class="tkd-btn tkd-btn-outline"
+                           class="tkd-btn tkd-btn-glass"
                            @if(count($sliders) && $sliders[0]->url) target="_blank" rel="noopener noreferrer" @endif>
                            <span>{{ count($sliders) && $sliders[0]->linkButtonText ? $sliders[0]->linkButtonText : 'National Championships' }}</span>
-                           <i class="fas fa-arrow-right"></i>
+                           <i class="fas fa-arrow-right tkd-btn-arrow"></i>
                         </a>
                     </div>
-                </div>
-            </div>
-        </div>
 
-        @if(count($sliders) > 1)
-        <div class="tkd-hero-controls">
-            <div class="container tkd-hero-controls-inner">
-                <div class="tkd-hero-dots" role="tablist" aria-label="Hero slides">
-                    @foreach ($sliders as $i => $item)
-                        <button type="button" class="{{ $i == 0 ? 'active' : '' }}" data-slide-to="{{ $i }}" aria-label="Go to slide {{ $i + 1 }}"></button>
-                    @endforeach
+                    <div class="tkd-hero-metrics">
+                        <div class="tkd-hm-item">
+                            <span class="tkd-hm-dot red"></span>
+                            <div>
+                                <strong>Olympic Sport</strong>
+                                <span>Kyorugi &amp; Poomsae</span>
+                            </div>
+                        </div>
+                        <div class="tkd-hm-item">
+                            <span class="tkd-hm-dot blue"></span>
+                            <div>
+                                <strong>Para Taekwondo</strong>
+                                <span>Paralympic Pathway</span>
+                            </div>
+                        </div>
+                        <div class="tkd-hm-item">
+                            <span class="tkd-hm-dot green"></span>
+                            <div>
+                                <strong>Pan-India Network</strong>
+                                <span>States &amp; UT Associations</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="tkd-hero-arrows">
-                    <button type="button" class="tkd-arrow" data-slide-prev aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
-                    <button type="button" class="tkd-arrow" data-slide-next aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+
+                <div class="tkd-hero-stage" data-reveal="delay-1">
+                    <div class="tkd-stage-frame">
+                        <div class="tkd-hero-slides">
+                            @forelse ($sliders as $i => $item)
+                                <div class="tkd-slide {{ $i == 0 ? 'active' : '' }}"
+                                     style="background-image:url('{{ $item->backgroundImage }}')"
+                                     data-desc="{{ strip_tags($item->description) }}"
+                                     data-url="{{ $item->url }}"
+                                     data-btn="{{ $item->linkButtonText }}"></div>
+                            @empty
+                                <div class="tkd-slide active"
+                                     style="background-image:url('{{ asset('images/tae_win_1738566434.jpg') }}')"
+                                     data-desc="Official national governing body for Olympic Taekwondo in India — developing champions from grassroots dojangs to the global podium."
+                                     data-url="{{ url('taekwondo') }}"
+                                     data-btn="Explore Taekwondo"></div>
+                            @endforelse
+                        </div>
+
+                        <div class="tkd-float-chip top-left">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>WT Recognized MNA</span>
+                        </div>
+                        <div class="tkd-float-chip bottom-right">
+                            <span class="tkd-chip-flag"><i></i><i></i><i></i></span>
+                            <span>Team India · Olympic Arena</span>
+                        </div>
+                    </div>
+
+                    @if(count($sliders) > 1)
+                    <div class="tkd-hero-controls">
+                        <div class="tkd-hero-dots" role="tablist" aria-label="Hero slides">
+                            @foreach ($sliders as $i => $item)
+                                <button type="button" class="{{ $i == 0 ? 'active' : '' }}" data-slide-to="{{ $i }}" aria-label="Go to slide {{ $i + 1 }}">
+                                    <span class="tkd-dot-fill"></span>
+                                </button>
+                            @endforeach
+                        </div>
+                        <div class="tkd-hero-arrows">
+                            <button type="button" class="tkd-arrow" data-slide-prev aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+                            <button type="button" class="tkd-arrow" data-slide-next aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    @endif
                 </div>
             </div>
         </div>
-        @endif
     </section>
 
-    {{-- ================= QUICK ATHLETE & EVENT ACCESS BAR ================= --}}
+    {{-- ================= CLEAN LIGHT KINETIC TENETS RIBBON ================= --}}
+    <div class="tkd-tenet-strip" aria-label="Five Tenets of Taekwondo">
+        <div class="tkd-tenet-track">
+            @for ($loopIdx = 0; $loopIdx < 2; $loopIdx++)
+                <span class="tkd-tenet-pill"><i class="dot red"></i> Courtesy <em>예의</em></span>
+                <span class="tkd-tenet-pill"><i class="dot blue"></i> Integrity <em>염치</em></span>
+                <span class="tkd-tenet-pill"><i class="dot red"></i> Perseverance <em>인내</em></span>
+                <span class="tkd-tenet-pill"><i class="dot blue"></i> Self-Control <em>극기</em></span>
+                <span class="tkd-tenet-pill"><i class="dot green"></i> Indomitable Spirit <em>백절불굴</em></span>
+                <span class="tkd-tenet-pill"><i class="dot red"></i> India Taekwondo <em>태권도</em></span>
+            @endfor
+        </div>
+    </div>
+
+    {{-- ================= INTERACTIVE QUICK ACCESS BENTO BAR ================= --}}
     <section class="tkd-quickbar" aria-label="Quick Links">
         <div class="container">
             <div class="tkd-quick-grid">
-                <a href="{{ url('/events/national_event') }}" class="tkd-quick-item">
+                <a href="{{ url('/events/national_event') }}" class="tkd-quick-item tkd-spotlight" data-reveal>
                     <span class="tkd-q-ico red"><i class="fas fa-trophy"></i></span>
                     <div>
                         <strong>National Events</strong>
                         <span>Championships &amp; calendar</span>
                     </div>
-                    <i class="fas fa-chevron-right tkd-q-arrow"></i>
+                    <i class="fas fa-arrow-right tkd-q-arrow"></i>
                 </a>
-                <a href="{{ isset($rules) && count($rules) ? url('rulesandregulations/'.$rules->sortBy('name')->first()->name) : url('rulesandregulations') }}" class="tkd-quick-item">
+                <a href="{{ isset($rules) && count($rules) ? url('rulesandregulations/'.$rules->sortBy('name')->first()->name) : url('rulesandregulations') }}" class="tkd-quick-item tkd-spotlight" data-reveal="delay-1">
                     <span class="tkd-q-ico blue"><i class="fas fa-gavel"></i></span>
                     <div>
                         <strong>Competition Rules</strong>
                         <span>Kyorugi, Poomsae &amp; Para</span>
                     </div>
-                    <i class="fas fa-chevron-right tkd-q-arrow"></i>
+                    <i class="fas fa-arrow-right tkd-q-arrow"></i>
                 </a>
-                <a href="{{ url('documentsanddownloads') }}" class="tkd-quick-item">
-                    <span class="tkd-q-ico navy"><i class="fas fa-file-alt"></i></span>
+                <a href="{{ url('documentsanddownloads') }}" class="tkd-quick-item tkd-spotlight" data-reveal="delay-2">
+                    <span class="tkd-q-ico slate"><i class="fas fa-file-alt"></i></span>
                     <div>
                         <strong>Circulars &amp; Forms</strong>
                         <span>Official notices &amp; downloads</span>
                     </div>
-                    <i class="fas fa-chevron-right tkd-q-arrow"></i>
+                    <i class="fas fa-arrow-right tkd-q-arrow"></i>
                 </a>
-                <a href="https://portal.indiataekwondo.com/register" target="_blank" rel="noopener noreferrer" class="tkd-quick-item highlight">
-                    <span class="tkd-q-ico red"><i class="fas fa-user-plus"></i></span>
+                <a href="https://portal.indiataekwondo.com/register" target="_blank" rel="noopener noreferrer" class="tkd-quick-item highlight" data-reveal="delay-3">
+                    <span class="tkd-q-ico white"><i class="fas fa-user-plus"></i></span>
                     <div>
                         <strong>UID Registration</strong>
                         <span>Athlete, Coach &amp; Referee ID</span>
@@ -115,10 +177,10 @@ Home
     @if(count($news) > 0)
     <section class="tkd-section tkd-news-section" id="news">
         <div class="container">
-            <div class="tkd-sec-head">
+            <div class="tkd-sec-head" data-reveal>
                 <div>
                     <span class="tkd-kicker">Championship Desk</span>
-                    <h2 class="tkd-heading">Latest <span>News &amp; Updates</span></h2>
+                    <h2 class="tkd-heading">Latest News &amp; <span>Updates</span></h2>
                 </div>
                 <div class="tkd-sec-links">
                     <a href="{{ url('national_news') }}" class="tkd-link-btn">National News <i class="fas fa-arrow-right"></i></a>
@@ -143,13 +205,12 @@ Home
             @endphp
 
             <div class="tkd-news-layout">
-                {{-- Featured Lead Story --}}
                 @if($leadNews)
                     @php
                         $leadIsIntl = $leadNews->type == 'international_news';
                         $leadLink = $leadIsIntl ? $leadNews->link : url('/'.$leadNews->type.'/'.$leadNews->id.'/'.$leadNews->title);
                     @endphp
-                    <a class="tkd-news-featured" href="{{ $leadLink }}" @if($leadIsIntl) target="_blank" rel="noopener noreferrer" @endif>
+                    <a class="tkd-news-featured tkd-spotlight" href="{{ $leadLink }}" data-reveal @if($leadIsIntl) target="_blank" rel="noopener noreferrer" @endif>
                         <div class="tkd-nf-media">
                             <img src="{{ $resolveNewsImg($leadNews) }}" alt="{{ $leadNews->title }}" loading="lazy" onerror="this.onerror=null;this.src='{{ $indianFallbackImg }}';">
                             <span class="tkd-cat-pill {{ $leadIsIntl ? 'blue' : 'red' }}">{{ $leadIsIntl ? 'International' : 'National' }}</span>
@@ -157,7 +218,7 @@ Home
                         <div class="tkd-nf-body">
                             <div class="tkd-news-meta">
                                 <span><i class="far fa-calendar-alt"></i> {{ date('d M Y', strtotime($leadNews->Date)) }}</span>
-                                <span class="tkd-meta-tag">Featured Story</span>
+                                <span class="tkd-meta-tag">Featured</span>
                             </div>
                             <h3>{{ $leadNews->title }}</h3>
                             @if(!empty($leadNews->description))
@@ -168,15 +229,15 @@ Home
                     </a>
                 @endif
 
-                {{-- Secondary News Cards --}}
                 @if($gridNews->count() > 0)
                     <div class="tkd-news-grid">
-                        @foreach ($gridNews as $item)
+                        @foreach ($gridNews as $idx => $item)
                             @php
                                 $isIntl = $item->type == 'international_news';
                                 $link = $isIntl ? $item->link : url('/'.$item->type.'/'.$item->id.'/'.$item->title);
+                                $delayAttr = 'delay-' . (($idx % 3) + 1);
                             @endphp
-                            <a class="tkd-news-card" href="{{ $link }}" @if($isIntl) target="_blank" rel="noopener noreferrer" @endif>
+                            <a class="tkd-news-card tkd-spotlight" href="{{ $link }}" data-reveal="{{ $delayAttr }}" @if($isIntl) target="_blank" rel="noopener noreferrer" @endif>
                                 <div class="tkd-nc-thumb">
                                     <img src="{{ $resolveNewsImg($item) }}" alt="{{ $item->title }}" loading="lazy" onerror="this.onerror=null;this.src='{{ $indianFallbackImg }}';">
                                     <span class="tkd-cat-pill {{ $isIntl ? 'blue' : 'red' }}">{{ $isIntl ? 'International' : 'National' }}</span>
@@ -195,86 +256,111 @@ Home
     </section>
     @endif
 
-    {{-- ================= OLYMPIC DISCIPLINES & OFFICIAL SCORING ================= --}}
+    {{-- ================= INTERACTIVE OLYMPIC DISCIPLINES & LIVE PSS SCORING ================= --}}
     <section class="tkd-section tkd-disciplines" id="disciplines">
         <div class="container">
-            <div class="tkd-sec-head light">
+            <div class="tkd-sec-head" data-reveal>
                 <div>
-                    <span class="tkd-kicker">Olympic Martial Art &amp; Combat Sport</span>
+                    <span class="tkd-kicker">Interactive Olympic Guide</span>
                     <h2 class="tkd-heading">Taekwondo <span>Disciplines</span></h2>
                 </div>
                 <p class="tkd-head-sub">
-                    Explore Kyorugi sparring, Poomsae precision forms, Paralympic Para Taekwondo, and the Kukkiwon belt progression system.
+                    Switch disciplines below — and tap any Kyorugi strike to test the live World Taekwondo electronic PSS scoreboard.
                 </p>
             </div>
 
-            <div class="tkd-tabs" role="tablist" aria-label="Taekwondo Disciplines">
-                <button type="button" class="tkd-tab active" role="tab" aria-selected="true" data-arena-tab="kyorugi">
-                    <span class="tkd-tab-num">01</span>
-                    <span class="tkd-tab-text">Kyorugi <small>Olympic Sparring</small></span>
-                </button>
-                <button type="button" class="tkd-tab" role="tab" aria-selected="false" data-arena-tab="poomsae">
-                    <span class="tkd-tab-num">02</span>
-                    <span class="tkd-tab-text">Poomsae <small>Forms &amp; Precision</small></span>
-                </button>
-                <button type="button" class="tkd-tab" role="tab" aria-selected="false" data-arena-tab="para">
-                    <span class="tkd-tab-num">03</span>
-                    <span class="tkd-tab-text">Para TKD <small>Paralympic Sport</small></span>
-                </button>
-                <button type="button" class="tkd-tab" role="tab" aria-selected="false" data-arena-tab="belts">
-                    <span class="tkd-tab-num">04</span>
-                    <span class="tkd-tab-text">Belt Ranks <small>Gup to Dan</small></span>
-                </button>
+            <div class="tkd-tabs-wrap" data-reveal>
+                <div class="tkd-tabs" role="tablist" aria-label="Taekwondo Disciplines">
+                    <button type="button" class="tkd-tab active" role="tab" aria-selected="true" data-arena-tab="kyorugi">
+                        <span class="tkd-tab-num">01</span>
+                        <span class="tkd-tab-text">Kyorugi <small>Olympic Sparring</small></span>
+                    </button>
+                    <button type="button" class="tkd-tab" role="tab" aria-selected="false" data-arena-tab="poomsae">
+                        <span class="tkd-tab-num">02</span>
+                        <span class="tkd-tab-text">Poomsae <small>Forms &amp; Precision</small></span>
+                    </button>
+                    <button type="button" class="tkd-tab" role="tab" aria-selected="false" data-arena-tab="para">
+                        <span class="tkd-tab-num">03</span>
+                        <span class="tkd-tab-text">Para TKD <small>Paralympic Sport</small></span>
+                    </button>
+                    <button type="button" class="tkd-tab" role="tab" aria-selected="false" data-arena-tab="belts">
+                        <span class="tkd-tab-num">04</span>
+                        <span class="tkd-tab-text">Belt Ranks <small>Gup to Dan</small></span>
+                    </button>
+                </div>
             </div>
 
-            <div class="tkd-panels">
-                {{-- PANEL 1: KYORUGI --}}
+            <div class="tkd-panels" data-reveal="delay-1">
+                {{-- PANEL 1: KYORUGI + LIVE INTERACTIVE PSS SCOREBOARD --}}
                 <div class="tkd-panel active" data-arena-panel="kyorugi" role="tabpanel">
                     <div class="tkd-panel-grid">
                         <div class="tkd-panel-info">
                             <div class="tkd-match-tag">
-                                <span class="hong">HONG (RED)</span>
-                                <span class="vs">VS</span>
-                                <span class="chung">CHUNG (BLUE)</span>
+                                <span class="hong">Hong (Red)</span>
+                                <span class="vs">vs</span>
+                                <span class="chung">Chung (Blue)</span>
                             </div>
                             <h3>Olympic Full-Contact Sparring</h3>
                             <p>
-                                Kyorugi is the ultimate test of speed, timing, and tactical precision. Competed on an 8m × 8m octagonal mat across best-of-three 2-minute rounds, athletes wear electronic Protector and Scoring Systems (PSS) that register valid impact in real time.
+                                Kyorugi is the ultimate test of speed, timing, and tactical discipline. Competed on an 8m × 8m octagonal mat across best-of-three 2-minute rounds, athletes wear electronic Protector and Scoring Systems (PSS) that register valid strikes in real time.
                             </p>
                             <div class="tkd-specs">
-                                <div class="tkd-spec"><strong>3 × 2 MIN</strong><span>Match Format</span></div>
-                                <div class="tkd-spec"><strong>8M × 8M</strong><span>Octagonal Mat</span></div>
+                                <div class="tkd-spec"><strong>3 × 2 min</strong><span>Match Format</span></div>
+                                <div class="tkd-spec"><strong>8m × 8m</strong><span>Octagonal Mat</span></div>
                                 <div class="tkd-spec"><strong>PSS</strong><span>Electronic Scoring</span></div>
                             </div>
-                            <a href="{{ url('/events/national_event') }}" class="tkd-btn tkd-btn-primary">National Championships <i class="fas fa-arrow-right"></i></a>
+                            <a href="{{ url('/events/national_event') }}" class="tkd-btn tkd-btn-primary">
+                                <span>National Championships</span>
+                                <i class="fas fa-arrow-right tkd-btn-arrow"></i>
+                            </a>
                         </div>
                         <div class="tkd-panel-visual">
-                            <div class="tkd-scoreboard">
+                            <div class="tkd-scoreboard" id="pssDemo">
                                 <div class="tkd-sb-head">
                                     <span><i class="fas fa-bolt"></i> World Taekwondo Scoring</span>
-                                    <span class="tkd-sb-badge">Best of 3 Rounds</span>
+                                    <button type="button" class="tkd-sb-reset" id="pssReset" title="Reset demo score"><i class="fas fa-redo-alt"></i> Reset</button>
+                                </div>
+                                {{-- Live Interactive Hong vs Chung Match Bar --}}
+                                <div class="tkd-pss-live">
+                                    <button type="button" class="tkd-pss-side hong active" data-pss-side="hong" aria-pressed="true">
+                                        <span class="side-name">Hong (Red)</span>
+                                        <strong class="side-score" id="pssScoreHong">0</strong>
+                                    </button>
+                                    <div class="tkd-pss-center">
+                                        <span class="round-pill">R1 · Best of 3</span>
+                                        <span class="pss-burst" id="pssBurst">Tap strike</span>
+                                    </div>
+                                    <button type="button" class="tkd-pss-side chung" data-pss-side="chung" aria-pressed="false">
+                                        <span class="side-name">Chung (Blue)</span>
+                                        <strong class="side-score" id="pssScoreChung">0</strong>
+                                    </button>
                                 </div>
                                 <div class="tkd-sb-list">
-                                    <div class="tkd-sb-row">
+                                    <button type="button" class="tkd-sb-row interactive" data-pss-pts="1">
                                         <span class="tkd-pts">+1</span>
                                         <div><strong>Valid Punch</strong><span>Clean strike to the trunk protector</span></div>
-                                    </div>
-                                    <div class="tkd-sb-row">
+                                        <i class="fas fa-plus-circle tkd-sb-tap"></i>
+                                    </button>
+                                    <button type="button" class="tkd-sb-row interactive" data-pss-pts="2">
                                         <span class="tkd-pts">+2</span>
                                         <div><strong>Trunk Kick</strong><span>Standard kick to the electronic hogu</span></div>
-                                    </div>
-                                    <div class="tkd-sb-row blue">
+                                        <i class="fas fa-plus-circle tkd-sb-tap"></i>
+                                    </button>
+                                    <button type="button" class="tkd-sb-row interactive blue" data-pss-pts="3">
                                         <span class="tkd-pts">+3</span>
                                         <div><strong>Head Kick</strong><span>Controlled foot strike to the head gear</span></div>
-                                    </div>
-                                    <div class="tkd-sb-row">
+                                        <i class="fas fa-plus-circle tkd-sb-tap"></i>
+                                    </button>
+                                    <button type="button" class="tkd-sb-row interactive" data-pss-pts="4">
                                         <span class="tkd-pts">+4</span>
                                         <div><strong>Turning or Spinning Trunk Kick</strong><span>Spinning kick to the body protector</span></div>
-                                    </div>
-                                    <div class="tkd-sb-row red">
+                                        <i class="fas fa-plus-circle tkd-sb-tap"></i>
+                                    </button>
+                                    <button type="button" class="tkd-sb-row interactive red" data-pss-pts="6">
                                         <span class="tkd-pts">+6</span>
                                         <div><strong>Turning or Spinning Head Kick</strong><span>Spinning kick to the head — highest single score</span></div>
-                                    </div>
+                                        <i class="fas fa-plus-circle tkd-sb-tap"></i>
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -286,18 +372,21 @@ Home
                     <div class="tkd-panel-grid">
                         <div class="tkd-panel-info">
                             <div class="tkd-match-tag">
-                                <span class="chung">품새 · PATTERNS OF MASTERY</span>
+                                <span class="chung">품새 · Patterns of Mastery</span>
                             </div>
                             <h3>Recognized &amp; Freestyle Poomsae</h3>
                             <p>
-                                Poomsae is a defined sequence of offensive and defensive techniques performed against imaginary opponents. Athletes are evaluated on technical accuracy, explosive power, balance, rhythm, and commanding presentation.
+                                Poomsae is a defined sequence of offensive and defensive techniques performed against imaginary opponents. Athletes are judged on technical accuracy, explosive power, balance, rhythm, and commanding presentation.
                             </p>
                             <div class="tkd-specs">
-                                <div class="tkd-spec"><strong>4.0 PTS</strong><span>Accuracy Score</span></div>
-                                <div class="tkd-spec"><strong>6.0 PTS</strong><span>Presentation Score</span></div>
-                                <div class="tkd-spec"><strong>17 FORMS</strong><span>Taegeuk to Ilyeo</span></div>
+                                <div class="tkd-spec"><strong>4.0 pts</strong><span>Accuracy Score</span></div>
+                                <div class="tkd-spec"><strong>6.0 pts</strong><span>Presentation Score</span></div>
+                                <div class="tkd-spec"><strong>17 Forms</strong><span>Taegeuk to Ilyeo</span></div>
                             </div>
-                            <a href="{{ url('taekwondo') }}" class="tkd-btn tkd-btn-primary">Explore Technique <i class="fas fa-arrow-right"></i></a>
+                            <a href="{{ url('taekwondo') }}" class="tkd-btn tkd-btn-blue">
+                                <span>Explore Technique</span>
+                                <i class="fas fa-arrow-right tkd-btn-arrow"></i>
+                            </a>
                         </div>
                         <div class="tkd-panel-visual">
                             <div class="tkd-criteria-grid">
@@ -315,18 +404,21 @@ Home
                     <div class="tkd-panel-grid">
                         <div class="tkd-panel-info">
                             <div class="tkd-match-tag">
-                                <span class="chung">PARALYMPIC DISCIPLINE</span>
+                                <span class="chung">Paralympic Discipline</span>
                             </div>
                             <h3>Para Taekwondo India</h3>
                             <p>
-                                Debuting at the Tokyo 2020 Paralympic Games, Para Taekwondo showcases extraordinary athleticism and determination. India Taekwondo develops Para Kyorugi and Para Poomsae athletes for national and international podiums.
+                                Debuting at the Tokyo 2020 Paralympic Games, Para Taekwondo showcases extraordinary athleticism and resilience. India Taekwondo develops Para Kyorugi and Para Poomsae athletes for national and international podiums.
                             </p>
                             <div class="tkd-specs">
                                 <div class="tkd-spec"><strong>K44</strong><span>Paralympic Class</span></div>
-                                <div class="tkd-spec"><strong>5 MIN</strong><span>Single Round</span></div>
+                                <div class="tkd-spec"><strong>5 min</strong><span>Single Round</span></div>
                                 <div class="tkd-spec"><strong>WT</strong><span>Sanctioned Sport</span></div>
                             </div>
-                            <a href="{{ url('contact') }}" class="tkd-btn tkd-btn-primary">Join Para Program <i class="fas fa-arrow-right"></i></a>
+                            <a href="{{ url('contact') }}" class="tkd-btn tkd-btn-blue">
+                                <span>Join Para Program</span>
+                                <i class="fas fa-arrow-right tkd-btn-arrow"></i>
+                            </a>
                         </div>
                         <div class="tkd-panel-visual">
                             <div class="tkd-scoreboard">
@@ -353,27 +445,37 @@ Home
                     </div>
                 </div>
 
-                {{-- PANEL 4: BELT RANKS --}}
+                {{-- PANEL 4: INTERACTIVE BELT RANKS --}}
                 <div class="tkd-panel" data-arena-panel="belts" role="tabpanel">
                     <div class="tkd-panel-grid">
                         <div class="tkd-panel-info">
                             <div class="tkd-match-tag">
-                                <span class="hong">급 · 단 · GRADING PATHWAY</span>
+                                <span class="hong">급 · 단 · Grading Pathway</span>
                             </div>
                             <h3>From White Belt to Black Belt</h3>
                             <p>
                                 Every belt color symbolizes a milestone of growth — from the openness of a beginner to the mastery, leadership, and discipline of a Kukkiwon-certified Dan black belt.
                             </p>
-                            <a href="{{ url('taekwondo') }}" class="tkd-btn tkd-btn-primary">Learn About Grading <i class="fas fa-arrow-right"></i></a>
+                            <div class="tkd-belt-preview" id="beltPreview">
+                                <div class="tkd-belt-sash" id="beltSash" style="background:#ffffff"></div>
+                                <div>
+                                    <strong id="beltTitle">White Belt · 10th Gup</strong>
+                                    <span id="beltDesc">Innocence — a new student starting their Taekwondo journey with an open mind.</span>
+                                </div>
+                            </div>
+                            <a href="{{ url('taekwondo') }}" class="tkd-btn tkd-btn-primary mt-4">
+                                <span>Learn About Grading</span>
+                                <i class="fas fa-arrow-right tkd-btn-arrow"></i>
+                            </a>
                         </div>
                         <div class="tkd-panel-visual">
                             <div class="tkd-belts">
-                                <div class="tkd-belt"><span class="swatch" style="background:#f5f6fa"></span><div><strong>White (10th Gup)</strong><span>Innocence — a new student starting their journey.</span></div></div>
-                                <div class="tkd-belt"><span class="swatch" style="background:#f5c518"></span><div><strong>Yellow (8th Gup)</strong><span>Earth — where the foundation of Taekwondo takes root.</span></div></div>
-                                <div class="tkd-belt"><span class="swatch" style="background:#179c45"></span><div><strong>Green (6th Gup)</strong><span>Growth — athletic skill and technique begin to flourish.</span></div></div>
-                                <div class="tkd-belt"><span class="swatch" style="background:#1258dc"></span><div><strong>Blue (4th Gup)</strong><span>Sky — reaching higher as precision and power mature.</span></div></div>
-                                <div class="tkd-belt"><span class="swatch" style="background:#d91e36"></span><div><strong>Red (2nd Gup)</strong><span>Caution — high power tempered by self-control.</span></div></div>
-                                <div class="tkd-belt"><span class="swatch" style="background:#111522; border:1px solid rgba(255,255,255,.35)"></span><div><strong>Black (1st–9th Dan)</strong><span>Mastery — the true beginning of lifelong excellence.</span></div></div>
+                                <button type="button" class="tkd-belt active" data-belt-color="#ffffff" data-belt-title="White Belt · 10th Gup" data-belt-desc="Innocence — a new student starting their Taekwondo journey with an open mind."><span class="swatch" style="background:#ffffff"></span><div><strong>White (10th Gup)</strong><span>Innocence — foundation of the journey.</span></div></button>
+                                <button type="button" class="tkd-belt" data-belt-color="#f5c518" data-belt-title="Yellow Belt · 8th Gup" data-belt-desc="Earth — like a plant taking root in soil, the fundamentals of Taekwondo are planted."><span class="swatch" style="background:#f5c518"></span><div><strong>Yellow (8th Gup)</strong><span>Earth — fundamentals take root.</span></div></button>
+                                <button type="button" class="tkd-belt" data-belt-color="#179c45" data-belt-title="Green Belt · 6th Gup" data-belt-desc="Growth — athletic skill, balance, and kicking technique begin to flourish."><span class="swatch" style="background:#179c45"></span><div><strong>Green (6th Gup)</strong><span>Growth — skills begin to flourish.</span></div></button>
+                                <button type="button" class="tkd-belt" data-belt-color="#1560d8" data-belt-title="Blue Belt · 4th Gup" data-belt-desc="Sky — reaching upward toward higher precision, speed, and ring strategy."><span class="swatch" style="background:#1560d8"></span><div><strong>Blue (4th Gup)</strong><span>Sky — reaching higher as technique matures.</span></div></button>
+                                <button type="button" class="tkd-belt" data-belt-color="#d91e36" data-belt-title="Red Belt · 2nd Gup" data-belt-desc="Caution — signaling strong technical power tempered by strict self-control."><span class="swatch" style="background:#d91e36"></span><div><strong>Red (2nd Gup)</strong><span>Caution — power tempered by self-control.</span></div></button>
+                                <button type="button" class="tkd-belt" data-belt-color="#161d2e" data-belt-title="Black Belt · 1st–9th Dan" data-belt-desc="Mastery — maturity and responsibility; the true beginning of lifelong learning."><span class="swatch" style="background:#161d2e"></span><div><strong>Black (1st–9th Dan)</strong><span>Mastery — lifelong pursuit of excellence.</span></div></button>
                             </div>
                         </div>
                     </div>
@@ -382,11 +484,11 @@ Home
         </div>
     </section>
 
-    {{-- ================= ABOUT INDIA TAEKWONDO ================= --}}
+    {{-- ================= ABOUT INDIA TAEKWONDO & ANIMATED STATS ================= --}}
     <section class="tkd-section tkd-about-section" id="about">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-7 mb-4 mb-lg-0">
+                <div class="col-lg-7 mb-4 mb-lg-0" data-reveal>
                     <span class="tkd-kicker">About India Taekwondo</span>
                     <h2 class="tkd-heading">Developing Champions Across <span>Every State</span></h2>
                     <p class="tkd-about-copy">
@@ -404,39 +506,47 @@ Home
                         <span><i class="fas fa-check-circle"></i> Indomitable Spirit</span>
                     </div>
                     <div class="mt-4 d-flex flex-wrap" style="gap: 12px;">
-                        <a href="{{ url('taekwondo') }}" class="tkd-btn tkd-btn-primary">Read Our Story <i class="fas fa-arrow-right"></i></a>
-                        <a href="{{ url('governance') }}" class="tkd-btn tkd-btn-dark">Governance &amp; Structure</a>
+                        <a href="{{ url('taekwondo') }}" class="tkd-btn tkd-btn-primary">
+                            <span>Read Our Story</span>
+                            <i class="fas fa-arrow-right tkd-btn-arrow"></i>
+                        </a>
+                        <a href="{{ url('governance') }}" class="tkd-btn tkd-btn-glass">Governance &amp; Structure</a>
                     </div>
                 </div>
-                <div class="col-lg-5">
+                <div class="col-lg-5" data-reveal="delay-1">
                     <div class="tkd-about-media">
-                        <img src="{{ asset('images/tae_win_1738566434.jpg') }}" alt="India Taekwondo Athlete" loading="lazy">
+                        <div class="tkd-about-img-wrap">
+                            <img src="{{ asset('images/tae_win_1738566434.jpg') }}" alt="India Taekwondo Athlete" loading="lazy">
+                        </div>
                         <div class="tkd-about-caption">
-                            <strong>Team India Taekwondo</strong>
-                            <span>Grassroots to Olympic Podium</span>
+                            <div>
+                                <strong>Team India Taekwondo</strong>
+                                <span>Grassroots to Olympic Podium</span>
+                            </div>
+                            <span class="tkd-caption-badge"><i class="fas fa-medal"></i> National Pride</span>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="tkd-stats-row">
-                <div class="tkd-stat-card">
-                    <div class="tkd-stat-num">{{ count($news) }}</div>
+                <div class="tkd-stat-card tkd-spotlight" data-reveal>
+                    <div class="tkd-stat-num" data-count-to="{{ count($news) }}">{{ count($news) }}</div>
                     <div class="tkd-stat-label">News &amp; Reports</div>
                     <p>National &amp; international updates from India Taekwondo.</p>
                 </div>
-                <div class="tkd-stat-card blue">
-                    <div class="tkd-stat-num">{{ count($images) }}</div>
+                <div class="tkd-stat-card blue tkd-spotlight" data-reveal="delay-1">
+                    <div class="tkd-stat-num" data-count-to="{{ count($images) }}">{{ count($images) }}</div>
                     <div class="tkd-stat-label">Photo Albums</div>
                     <p>Championship action, training camps &amp; podium moments.</p>
                 </div>
-                <div class="tkd-stat-card">
-                    <div class="tkd-stat-num">{{ count($videos) }}</div>
+                <div class="tkd-stat-card tkd-spotlight" data-reveal="delay-2">
+                    <div class="tkd-stat-num" data-count-to="{{ count($videos) }}">{{ count($videos) }}</div>
                     <div class="tkd-stat-label">Video Highlights</div>
                     <p>Bouts, kicks, finals, and championship highlights.</p>
                 </div>
-                <div class="tkd-stat-card blue">
-                    <div class="tkd-stat-num">5</div>
+                <div class="tkd-stat-card blue tkd-spotlight" data-reveal="delay-3">
+                    <div class="tkd-stat-num" data-count-to="5">5</div>
                     <div class="tkd-stat-label">Core Tenets</div>
                     <p>Values that guide every Taekwondo practitioner in India.</p>
                 </div>
@@ -448,7 +558,7 @@ Home
     @if(count($images) > 0)
     <section class="tkd-section tkd-media-section bg-tint" id="gallery">
         <div class="container">
-            <div class="tkd-sec-head">
+            <div class="tkd-sec-head" data-reveal>
                 <div>
                     <span class="tkd-kicker">Action From The Mat</span>
                     <h2 class="tkd-heading">Photo <span>Gallery</span></h2>
@@ -456,12 +566,15 @@ Home
                 <a href="{{ url('image_gallery') }}" class="tkd-link-btn">All Photo Albums <i class="fas fa-arrow-right"></i></a>
             </div>
             <div class="tkd-media-grid">
-                @foreach ($images->sortByDesc('timestamp')->take(6) as $item)
-                    <a class="tkd-media-card" href="{{ url('image_gallery/'.$item->id.'/'.$item->album_name) }}">
-                        <img src="{{ $item->coverImage ?: asset('images/tae_win_1738566434.jpg') }}" alt="{{ $item->album_name }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/tae_win_1738566434.jpg') }}';">
-                        <span class="tkd-media-badge"><i class="fas fa-camera"></i> Album</span>
-                        <div class="tkd-media-overlay">
+                @foreach ($images->sortByDesc('timestamp')->take(6) as $idx => $item)
+                    <a class="tkd-media-card tkd-spotlight" href="{{ url('image_gallery/'.$item->id.'/'.$item->album_name) }}" data-reveal="delay-{{ ($idx % 3) + 1 }}">
+                        <div class="tkd-media-thumb">
+                            <img src="{{ $item->coverImage ?: asset('images/tae_win_1738566434.jpg') }}" alt="{{ $item->album_name }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/tae_win_1738566434.jpg') }}';">
+                            <span class="tkd-media-badge"><i class="fas fa-camera"></i> Album</span>
+                        </div>
+                        <div class="tkd-media-caption">
                             <h4>{{ $item->album_name }}</h4>
+                            <span class="tkd-media-go">View Album <i class="fas fa-arrow-right"></i></span>
                         </div>
                     </a>
                 @endforeach
@@ -474,7 +587,7 @@ Home
     @if(count($videos) > 0)
     <section class="tkd-section tkd-media-section" id="videos">
         <div class="container">
-            <div class="tkd-sec-head">
+            <div class="tkd-sec-head" data-reveal>
                 <div>
                     <span class="tkd-kicker">Match Highlights</span>
                     <h2 class="tkd-heading">Video <span>Gallery</span></h2>
@@ -482,12 +595,15 @@ Home
                 <a href="{{ url('video_gallery') }}" class="tkd-link-btn">All Videos <i class="fas fa-arrow-right"></i></a>
             </div>
             <div class="tkd-media-grid">
-                @foreach ($videos->sortByDesc('timestamp')->take(6) as $item)
-                    <a class="tkd-media-card is-video" href="{{ url('video_gallery/'.$item->id.'/'.$item->album_name) }}">
-                        <img src="{{ $item->cover_image ?: asset('images/tae_win_1738566434.jpg') }}" alt="{{ $item->album_name }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/tae_win_1738566434.jpg') }}';">
-                        <span class="tkd-play-btn" aria-hidden="true"><i class="fas fa-play"></i></span>
-                        <div class="tkd-media-overlay">
+                @foreach ($videos->sortByDesc('timestamp')->take(6) as $idx => $item)
+                    <a class="tkd-media-card is-video tkd-spotlight" href="{{ url('video_gallery/'.$item->id.'/'.$item->album_name) }}" data-reveal="delay-{{ ($idx % 3) + 1 }}">
+                        <div class="tkd-media-thumb">
+                            <img src="{{ $item->cover_image ?: asset('images/tae_win_1738566434.jpg') }}" alt="{{ $item->album_name }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/tae_win_1738566434.jpg') }}';">
+                            <span class="tkd-play-btn" aria-hidden="true"><i class="fas fa-play"></i></span>
+                        </div>
+                        <div class="tkd-media-caption">
                             <h4>{{ $item->album_name }}</h4>
+                            <span class="tkd-media-go">Watch Videos <i class="fas fa-arrow-right"></i></span>
                         </div>
                     </a>
                 @endforeach
@@ -496,24 +612,32 @@ Home
     </section>
     @endif
 
-    {{-- ================= ATHLETE REGISTRATION CTA BANNER ================= --}}
-    <section class="tkd-cta-banner">
+    {{-- ================= BRIGHT MODERN ATHLETE PORTAL CTA ================= --}}
+    <section class="tkd-cta-banner" data-reveal>
         <div class="container">
-            <div class="tkd-cta-inner">
-                <div>
-                    <span class="tkd-kicker">Official Athlete Portal</span>
-                    <h2>Ready to Compete for India Taekwondo?</h2>
-                    <p>Register your official UID to participate in State, National, and World Taekwondo sanctioned championships.</p>
-                </div>
-                <div class="tkd-cta-actions">
-                    <a href="https://portal.indiataekwondo.com/register" target="_blank" rel="noopener noreferrer" class="tkd-btn tkd-btn-primary">
-                        <i class="fas fa-id-card"></i> UID Registration
-                    </a>
-                    <a href="{{ url('contact') }}" class="tkd-btn tkd-btn-outline">Contact Us</a>
+            <div class="tkd-cta-box">
+                <div class="tkd-cta-accent" aria-hidden="true"></div>
+                <div class="tkd-cta-inner">
+                    <div>
+                        <span class="tkd-kicker">Official Athlete Portal</span>
+                        <h2>Ready to Compete for India Taekwondo?</h2>
+                        <p>Register your official UID to participate in State, National, and World Taekwondo sanctioned championships.</p>
+                    </div>
+                    <div class="tkd-cta-actions">
+                        <a href="https://portal.indiataekwondo.com/register" target="_blank" rel="noopener noreferrer" class="tkd-btn tkd-btn-primary">
+                            <i class="fas fa-id-card"></i>
+                            <span>UID Registration</span>
+                            <i class="fas fa-arrow-right tkd-btn-arrow"></i>
+                        </a>
+                        <a href="{{ url('contact') }}" class="tkd-btn tkd-btn-glass">Contact Us</a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
+    <button type="button" class="tkd-back-top" id="tkdBackTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 </div>
 @endsection
