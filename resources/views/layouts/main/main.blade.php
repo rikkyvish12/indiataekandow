@@ -41,11 +41,11 @@ background: #e81f3e;
 color: #fff;
 }
 </style>
-<!-- Sports athletic theme -->
+<!-- Modern Olympic Sports UI -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=12">
 </head>
 <body class="cine {{ \Request::is('/') ? 'cine-home' : '' }}">
 <!--Wrapper Start-->
@@ -97,7 +97,7 @@ color: #fff;
             </ul>
           </div>
           <div class="col-md-9 col-sm-9">
-            <marquee style="color: white" onmouseover="this.stop();" onmouseout="this.start();"><b> | </b>
+            <marquee onmouseover="this.stop();" onmouseout="this.start();"><b> | </b>
             @if(count($latest_news)>0)
               @foreach ($latest_news as $news)
               <span><a href="{{ $news->link }}" target="_blank">{{ $news->title }}</a><span><b> | </b>
@@ -130,6 +130,7 @@ color: #fff;
       </div>
     </div>
     <!--Logo + Navbar End-->
+    <div class="tkd-scroll-progress" id="tkdScrollProgress" aria-hidden="true"></div>
   </header>
   <!--Header End-->
   @yield('content')
