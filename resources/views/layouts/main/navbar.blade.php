@@ -67,7 +67,7 @@
 
 
 
-      <li class="nav-item drop-down"> <a href="#">TAEKWONDO TENT</a>
+      <li class="nav-item drop-down"> <a href="#">TAEKWONDO</a>
         <ul>
           <!-- <li><a href="{{ url('athlete_ranking') }}">Athlete Ranking</a></li> -->
           <!-- <li class="drop-down"> <a href="#">Profile</a>
