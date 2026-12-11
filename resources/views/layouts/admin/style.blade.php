@@ -1,10 +1,12 @@
-@if ($defaults)
+@if (!empty($defaults) && !empty($defaults->logo))
 <link rel="icon" type="image/x-icon" href="{{ $defaults->logo }}"/>
 @else
-<link rel="icon" type="image/x-icon" href="#"/>
+<link rel="icon" type="image/x-icon" href="{{ url('assets/web_logo.png') }}"/>
 @endif
     <!-- BEGIN GLOBAL MANDATORY STYLES -->
-    <link href="https://fonts.googleapis.com/css?family=Quicksand:400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="{{ url('/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ url('/assets/css/plugins.css') }}" rel="stylesheet" type="text/css" />
     {{-- <link rel="stylesheet" href="{{ url('/assets/summernote/summernote-bs4.css') }}"/> --}}
@@ -16,12 +18,8 @@
 
 <!-- BEGIN PAGE LEVEL STYLES -->
 <link href="/assets/css/scrollspyNav.css" rel="stylesheet" type="text/css" />
-<link href=" /plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
+<link href="/plugins/file-upload/file-upload-with-preview.min.css" rel="stylesheet" type="text/css" />
 <!-- END PAGE LEVEL STYLES -->
-    <!-- END GLOBAL MANDATORY STYLES -->
-    <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico"/>
-    <!-- BEGIN GLOBAL MANDATORY STYLES -->
-    <link href="https://fonts.googleapis.com/css?family=Quicksand:400,500,600,700&display=swap" rel="stylesheet">
     <!-- END GLOBAL MANDATORY STYLES -->
     <!--  BEGIN CUSTOM STYLE FILE  -->
     <!-- <link rel="stylesheet" type="text/css" href="/plugins/jquery-step/jquery.steps.css"> -->
@@ -30,18 +28,6 @@
      <style>
         #formValidate .wizard > .content {height: 50em;}
         #example-vertical.wizard > .content {height: 50em;}
-        .wizard .content {
-
-}
-/* .wizard .content > .body {
-    width: 100%;
-    height: auto;
-    padding: 15px;
-    position: absolute;
-}
-.wizard .content .body.current {
-    position: relative; */
-}
     </style>
     <!--  END CUSTOM STYLE FILE  -->
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM STYLES -->
@@ -79,3 +65,5 @@ text-align: center;
     }
 </style>
     <!-- END PAGE LEVEL PLUGINS/CUSTOM STYLES -->
+    <!-- INDIA TAEKWONDO MODERN ADMIN THEME (DAY & NIGHT) -->
+    <link rel="stylesheet" href="{{ url('/css/admin-theme.css') }}?v=5">

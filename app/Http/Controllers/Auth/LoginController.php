@@ -47,7 +47,7 @@ class LoginController extends Controller
       
         switch ($role) {
           case 'admin':
-            return '/admin/slider';
+            return '/admin/dashboard';
             break;
             case 'event':
               return '/event_admin/event_list';
