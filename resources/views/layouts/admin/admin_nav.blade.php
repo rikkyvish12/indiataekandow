@@ -1,13 +1,22 @@
 <nav id="topbar">
     <ul class="navbar-nav theme-brand flex-row  text-center">
         <li class="nav-item theme-logo">
-            <a href="index.html">
-                <img src="{{ url('assets/img/logo.svg') }}" class="navbar-logo" alt="logo">
+            <a href="{{ route('admin.dashboard') }}">
+                <img src="{{ (!empty($defaults) && !empty($defaults->logo)) ? $defaults->logo : url('assets/web_logo.png') }}" class="navbar-logo" alt="India Taekwondo">
             </a>
         </li>
     </ul>
 
     <ul class="list-unstyled menu-categories" id="topAccordion">
+
+        <li class="menu single-menu {{ \Request::is('admin/dashboard*') ? 'active' : '' }}">
+            <a href="{{ route('admin.dashboard') }}">
+                <div class="">
+                    <i class="fas fa-chart-pie mr-1"></i>
+                    <span>Dashboard</span>
+                </div>
+            </a>
+        </li>
 
         <li class="menu single-menu">
             <a href="starter_kit_blank_page.html#menu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle autodroprown">
@@ -146,7 +155,7 @@
         <li class="menu single-menu">
             <a href="starter_kit_blank_page.html#menu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle autodroprown">
                 <div class="">
-                    <span>India Taekwondo Tent</span>
+                    <span>Taekwondo</span>
                 </div>
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </a>

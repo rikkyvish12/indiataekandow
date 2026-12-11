@@ -201,6 +201,36 @@ $('#addAllFoldersNameToArrayButton').trigger('click');
 
     <!-- END GLOBAL MANDATORY SCRIPTS -->
 
+    <script>
+        (function () {
+            var KEY = 'tkd_admin_theme';
+            var root = document.documentElement;
+
+            function applyTheme(theme, persist) {
+                var mode = theme === 'night' ? 'night' : 'day';
+                root.setAttribute('data-admin-theme', mode);
+                if (persist) {
+                    try { localStorage.setItem(KEY, mode); } catch (e) {}
+                }
+                var buttons = document.querySelectorAll('[data-set-theme]');
+                for (var i = 0; i < buttons.length; i++) {
+                    var btn = buttons[i];
+                    var isActive = btn.getAttribute('data-set-theme') === mode;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                }
+            }
+
+            var current = root.getAttribute('data-admin-theme') || 'day';
+            applyTheme(current, false);
+
+            document.addEventListener('click', function (e) {
+                var btn = e.target && e.target.closest ? e.target.closest('[data-set-theme]') : null;
+                if (!btn) return;
+                applyTheme(btn.getAttribute('data-set-theme'), true);
+            });
+        })();
+    </script>
 
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
         @yield('script')

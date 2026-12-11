@@ -25,6 +25,7 @@ Route::get('/storage_symlink', function () {
 });
 Route::get('/getDistricts/{state_id}',[App\Http\Controllers\Admin\Main\DistrictAssociationController::class, 'getDistricts']);
 Route::post('/contactUs', [App\Http\Controllers\MainPagesController::class, 'contactUsController']);
+Route::post('/analytics/track', [App\Http\Controllers\AnalyticsTrackingController::class, 'track'])->name('analytics.track');
 Route::get('/certificate-authenticity', [App\Http\Controllers\MainPagesController::class, 'certificate_authenticity'])->name('certificate.authenticity');
 Route::get('/certificateauthenticity', function () {
     return redirect()->route('certificate.authenticity');
@@ -83,6 +84,10 @@ Route::get('/memberprofile/{type}',[App\Http\Controllers\MainPagesController::cl
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::middleware('auth')->group(function () {
+    Route::get('/account/change-password', [App\Http\Controllers\Admin\ChangePasswordController::class, 'show'])->name('account.password.edit');
+    Route::post('/account/change-password', [App\Http\Controllers\Admin\ChangePasswordController::class, 'update'])->name('account.password.update');
+});
 Route::resource('dummy', App\Http\Controllers\DummyController::class);
 
 Route::get('ckeditorr', [App\Http\Controllers\CkeditorController::class, 'index']);
@@ -179,6 +184,8 @@ Route::get('state_main',function(){
 
 
 Route::namespace('App\Http\Controllers\Admin\Main')->prefix('admin')->middleware(['auth','auth.admin'])->name('admin.')->group(function(){
+    Route::get('dashboard', [App\Http\Controllers\Admin\Main\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('dashboard/export', [App\Http\Controllers\Admin\Main\DashboardController::class, 'exportCsv'])->name('dashboard.export');
     Route::resource('slider', SliderController::class);
     Route::resource('profile', MainProfileController::class);
     Route::resource('taekwondo', TaekwondoController::class);

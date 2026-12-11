@@ -1,34 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-admin-theme="day">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
     @if ($profile)
-    <title>{{ $profile->title }}</title>
+    <title>{{ $profile->title }} — Admin</title>
     @else
-    <title></title>
+    <title>India Taekwondo — Admin</title>
     @endif
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('tkd_admin_theme');
+                document.documentElement.setAttribute('data-admin-theme', saved === 'night' ? 'night' : 'day');
+            } catch (e) {
+                document.documentElement.setAttribute('data-admin-theme', 'day');
+            }
+        })();
+    </script>
     @include('layouts.admin.style')
 
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
 </head>
 <body class="sidebar-noneoverflow">
+    <div class="adm-tricolor-bar" aria-hidden="true"><span></span><span></span><span></span></div>
 
     <!--  BEGIN NAVBAR  -->
     <div class="header-container">
         <header class="header navbar navbar-expand-sm">
 
-            <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></a>
+            <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom" aria-label="Toggle navigation"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></a>
 
             <div class="nav-logo align-self-center">
             @if ($access == true)
-                       @if ($defaults)
-                       <a class="navbar-brand" href="{{ url('/admin/profile') }}"><img alt="logo" src="{{ $defaults->logo }}" style="width: 100px; height:60px"></a>
-                       @else
-                       <a class="navbar-brand" href="{{ url('/admin/profile') }}"><img alt="logo" src="no-logo"></a>
-                        @endif
+                @php
+                    $admLogo = (!empty($defaults) && !empty($defaults->logo)) ? $defaults->logo : url('assets/web_logo.png');
+                    $admRoleLabel = ucfirst(\Auth::user()->role ?? 'admin') . ' Console';
+                @endphp
+                <a class="navbar-brand" href="{{ \Auth::user()->role == 'admin' ? route('admin.dashboard') : url('/admin/profile') }}">
+                    <img alt="India Taekwondo" src="{{ $admLogo }}">
+                    <span class="adm-brand-meta">
+                        <span class="adm-brand-title">India Taekwondo</span>
+                        <span class="adm-brand-role">{{ $admRoleLabel }}</span>
+                    </span>
+                </a>
             @endif
             </div>
             @if ($access == true)
@@ -61,22 +78,44 @@
              @endif
                
             <ul class="navbar-item flex-row nav-dropdowns ml-auto">
-                <li class="nav-item dropdown user-profile-dropdown order-lg-0 order-1">
+                <li class="nav-item">
+                    <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer" class="adm-visit-site" title="Open Public Website">
+                        <i class="fas fa-external-link-alt"></i>
+                        <span>View Site</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <div class="adm-theme-switch" role="group" aria-label="Theme mode">
+                        <button type="button" class="adm-theme-btn" data-set-theme="day" aria-pressed="true" title="Switch to Day Mode">
+                            <i class="fas fa-sun"></i>
+                            <span>Day</span>
+                        </button>
+                        <button type="button" class="adm-theme-btn" data-set-theme="night" aria-pressed="false" title="Switch to Night Mode">
+                            <i class="fas fa-moon"></i>
+                            <span>Night</span>
+                        </button>
+                    </div>
+                </li>
+                @php
+                    $admUserName = trim(\Auth::user()->name ?? 'Admin');
+                    $admNameParts = preg_split('/\s+/', $admUserName);
+                    $admInitials = strtoupper(substr($admNameParts[0] ?? 'A', 0, 1) . (isset($admNameParts[1]) ? substr($admNameParts[1], 0, 1) : substr($admNameParts[0] ?? '', 1, 1)));
+                @endphp
+                <li class="nav-item dropdown user-profile-dropdown">
                     <a href="javascript:void(0);" class="nav-link dropdown-toggle user" id="user-profile-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <span class="adm-user-avatar" aria-hidden="true">{{ $admInitials }}</span>
                         <div class="media">
                             <div class="media-body align-self-center">
                                 <h6>{{ \Auth::user()->name }}</h6>
                                 <p>{{ \Auth::user()->role }}</p>
                             </div>
-                            {{-- <img src="{{ url('assets/img/profile-7.jpeg') }}" class="img-fluid" alt="admin-profile"> --}}
-                            {{-- <span class="badge badge-success"></span> --}}
                         </div>
                     </a>
 
                     <div class="dropdown-menu position-absolute" aria-labelledby="userProfileDropdown">
 
                         <div class="dropdown-item">
-                            <a href="auth_lockscreen.html">
+                            <a href="{{ route('account.password.edit') }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> <span>Change Password</span>
                             </a>
                         </div>
@@ -155,11 +194,8 @@
             </div>
             <div class="footer-wrapper">
                 <div class="footer-section f-section-1">
-                    <p class="">Copyright © 2021 <a target="_blank" href="../../../index.html">DesignReset</a>, All rights reserved.</p>
+                    <p class="">&copy; {{ now()->year }} India Taekwondo &middot; Admin Console</p>
                 </div>
-                {{-- <div class="footer-section f-section-2">
-                    <p class="">Coded with <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></p>
-                </div> --}}
             </div>
         </div>
         <!--  END CONTENT AREA  -->
