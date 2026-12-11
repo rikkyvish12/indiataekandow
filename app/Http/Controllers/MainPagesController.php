@@ -88,6 +88,71 @@ class MainPagesController extends Controller
         return view('pages.main.certificate_authenticity');
     }
 
+    public function nsfSection($slug)
+    {
+        $auditDocs = collect();
+        $generalDocs = collect();
+        $associations = collect();
+        $nationalEvents = collect();
+        $internationalEvents = collect();
+        $antiDopingNote = null;
+
+        try {
+            if ($slug === 'finance') {
+                $auditDocs = Documents::where('type', '=', 'AUDIT & ACCOUNTING')->orderBy('name')->get();
+            } elseif (in_array($slug, ['constitution', 'recognition'], true)) {
+                $generalDocs = Documents::where('type', '=', 'DOCUMENTS')->orderBy('name')->get();
+            } elseif ($slug === 'affiliations') {
+                $associations = Association::orderBy('name')->get();
+            } elseif ($slug === 'events_calendar') {
+                $natTypeId = DB::table('event_type')->where('event_type', '=', 'national_event')->value('id');
+                if ($natTypeId) {
+                    $nationalEvents = Events::where('eventType_id', '=', $natTypeId)->orderBy('Date', 'desc')->get();
+                }
+            } elseif ($slug === 'international') {
+                $intlTypeId = DB::table('event_type')->where('event_type', '=', 'international_event')->value('id');
+                if ($intlTypeId) {
+                    $internationalEvents = Events::where('eventType_id', '=', $intlTypeId)->orderBy('Date', 'desc')->get();
+                }
+            } elseif ($slug === 'anti_doping') {
+                $antiDopingNote = AntiDoping::orderBy('created_at', 'desc')->first();
+            }
+        } catch (\Throwable $e) {
+            // Gracefully render page structure even if optional DB query is unavailable
+        }
+
+        return view('pages.main.nsf.section')->with([
+            'slug' => $slug,
+            'auditDocs' => $auditDocs,
+            'generalDocs' => $generalDocs,
+            'associations' => $associations,
+            'nationalEvents' => $nationalEvents,
+            'internationalEvents' => $internationalEvents,
+            'antiDopingNote' => $antiDopingNote,
+        ]);
+    }
+
+    public function transparency()
+    {
+        $documents = collect();
+        $auditDocs = collect();
+        $forms = collect();
+
+        try {
+            $documents = Documents::where('type', '=', 'DOCUMENTS')->orderBy('name')->get();
+            $auditDocs = Documents::where('type', '=', 'AUDIT & ACCOUNTING')->orderBy('name')->get();
+            $forms = Documents::where('type', '=', 'FORMS & CIRCULARS')->orderBy('name')->get();
+        } catch (\Throwable $e) {
+            // Gracefully render matrix
+        }
+
+        return view('pages.main.nsf.transparency')->with([
+            'documents' => $documents,
+            'auditDocs' => $auditDocs,
+            'forms' => $forms,
+        ]);
+    }
+
 
      public function taekwondo(){
           return view('pages.main.about.taekwondo')->with(
@@ -340,7 +405,7 @@ class MainPagesController extends Controller
 
     public function antidoping()
     {
-        $title = ucwords(str_replace('_', ' ', 'Event near me?'));
+        $title = 'Anti-Doping (WADA & NADA)';
         $antidoping=AntiDoping::orderBy('created_at','desc')->first();
         return view('pages.main.tfitent.antidoping.index')->with(['antidoping'=>$antidoping,'title'=>$title]);
     }

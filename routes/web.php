@@ -30,6 +30,22 @@ Route::get('/certificateauthenticity', function () {
     return redirect()->route('certificate.authenticity');
 });
 
+// National Sports Federation (23-Point IOA / Ministry Mandatory Disclosure) Routes
+Route::get('/about/constitution', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'constitution');
+Route::get('/about/recognition', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'recognition');
+Route::get('/governance/elections', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'elections');
+Route::get('/affiliations/criteria', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'affiliations');
+Route::get('/finance', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'finance');
+Route::get('/athletes', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'athletes');
+Route::get('/selection', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'selection');
+Route::get('/events/calendar', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'events_calendar');
+Route::get('/international/team-selections', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'international');
+Route::get('/coaching-camps', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'coaching_camps');
+Route::get('/results-certificates/issued', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'certificates');
+Route::get('/anti-doping/age-verification', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'anti_doping');
+Route::get('/transparency', [App\Http\Controllers\MainPagesController::class, 'transparency']);
+Route::get('/policies', [App\Http\Controllers\MainPagesController::class, 'nsfSection'])->defaults('slug', 'policies');
+
 
 Route::get('/', [App\Http\Controllers\MainPagesController::class, 'index']);
 Route::get('/taekwondo', [App\Http\Controllers\MainPagesController::class, 'taekwondo']);

@@ -47,12 +47,12 @@
               <h4 class="text-dark">Resources</h4>
               <ul class="quick-links">
                 <li><a href="{{ url('/taekwondo') }}"><i class="fas fa-angle-double-right"></i> About Us </a></li>
-                <li><a href="index-two.html#"><i class="fas fa-angle-double-right"></i> Terms And Conditions</a></li>
-                <li><a href="index-two.html#"><i class="fas fa-angle-double-right"></i> Privacy Policy</a></li>
-                <li><a href="index-two.html#"><i class="fas fa-angle-double-right"></i> Refund Policy</a></li>
+                <li><a href="{{ url('/transparency') }}"><i class="fas fa-angle-double-right"></i> Ministry Transparency</a></li>
+                <li><a href="{{ url('/documentsanddownloads') }}"><i class="fas fa-angle-double-right"></i> Downloads</a></li>
+                <li><a href="{{ url('/policies') }}#terms"><i class="fas fa-angle-double-right"></i> Terms And Conditions</a></li>
+                <li><a href="{{ url('/policies') }}#privacy"><i class="fas fa-angle-double-right"></i> Privacy Policy</a></li>
+                <li><a href="{{ url('/policies') }}#refund"><i class="fas fa-angle-double-right"></i> Refund Policy</a></li>
                 <li><a href="{{ url('contact') }}"><i class="fas fa-angle-double-right"></i> Contact Us</a></li>
-                 {{-- <li><a href="index-two.html#"><i class="fas fa-angle-double-right"></i> Statistics</a></li>
-                <li><a href="index-two.html#"><i class="fas fa-angle-double-right"></i> Contact us</a></li> --}}
               </ul>
             </div>
           </div>
@@ -129,6 +129,25 @@
     </div> --}}
     <!--Newsletter End-->
    
+
+    <div class="tkd-footer-utility">
+      <div class="container">
+        <div class="tkd-fu-inner">
+          <div class="tkd-fu-links">
+            <a href="{{ url('contact') }}">Contact Us</a>
+            <span class="sep">|</span>
+            <a href="{{ url('documentsanddownloads') }}">Downloads</a>
+            <span class="sep">|</span>
+            <a href="{{ url('policies') }}">Policies</a>
+            <span class="sep">|</span>
+            <a href="{{ url('transparency') }}">Transparency Disclosure</a>
+          </div>
+          <div class="tkd-fu-updated">
+            <i class="far fa-clock"></i> Last Updated: <strong>{{ date('d M Y') }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="wf100" style="padding: 10px; background-color: #20273F">
       <div class="container">
