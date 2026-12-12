@@ -76,6 +76,6 @@ $('#addCommitteeMembersToFinalObjectButton').trigger('click');
 </script>
 
 <!-- Sports theme UI interactions -->
-<script src="{{ url('js/cinematic.js') }}?v=12"></script>
+<script src="{{ url('js/cinematic.js') }}?v=13"></script>
 <!-- Lightweight site analytics (downloads, UID clicks, outbound) -->
 <script src="{{ url('js/analytics-tracker.js') }}?v=1" defer></script>

@@ -46,12 +46,10 @@ class DefaultBgController extends Controller
     public function store(Request $request)
     {
         $validator = \Validator::make($request->all(), [
-            'logo' => 'dimensions:min_width=345,min_height=245,max_width=355,max_height=255',
-            'banner' => 'dimensions:min_width=1910,min_height=290,max_width=1930,max_height=310',
-            'background' => 'dimensions:min_width=1910,min_height=1147,max_width=1930,max_height=1167',
-            'footerBackground' => 'dimensions:min_width=1910,min_height=1140,max_width=1930,max_height=1167'
-
-          
+            'logo' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:4096',
+            'banner' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:20480',
+            'background' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:20480',
+            'footerBackground' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:20480',
         ]);
         if ($validator->fails()) {
             // dd("in if");
@@ -72,9 +70,9 @@ class DefaultBgController extends Controller
         }
         if($request->hasFile('background'))
         {
-        $background = 'default_bg.'.request()->background->getClientOriginalExtension();
-        request()->background->move($destination_path, $background);
-        $defaults->background='/'.$destination_path.$background;
+            $background = 'default_bg_' . time() . '.' . request()->background->getClientOriginalExtension();
+            request()->background->move($destination_path, $background);
+            $defaults->background='/'.$destination_path.$background;
         }
         if($request->hasFile('banner'))
         {
@@ -127,13 +125,10 @@ class DefaultBgController extends Controller
     public function update(Request $request, $id)
     {
         $validator = \Validator::make($request->all(), [
-            'banner' => 'dimensions:min_width=1910,min_height=290,max_width=1930,max_height=310',
-            'logo' => 'dimensions:min_width=345,min_height=245,max_width=355,max_height=255',
-            'background' => 'dimensions:min_width=1910,min_height=1147,max_width=1930,max_height=1167',
-            'footerBackground' => 'dimensions:min_width=1820,min_height=1057,max_width=2020,max_height=1257'
-
-
-          
+            'banner' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:8192',
+            'logo' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:4096',
+            'background' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:8192',
+            'footerBackground' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:8192',
         ]);
         if ($validator->fails()) {
             // dd("in if");
@@ -154,9 +149,9 @@ class DefaultBgController extends Controller
         }
         if($request->hasFile('background'))
         {
-        $background = 'default_bg.'.request()->background->getClientOriginalExtension();
-        request()->background->move($destination_path, $background);
-        $defaults->background='/'.$destination_path.$background;
+            $background = 'default_bg_' . time() . '.' . request()->background->getClientOriginalExtension();
+            request()->background->move($destination_path, $background);
+            $defaults->background='/'.$destination_path.$background;
         }
         if($request->hasFile('banner'))
         {

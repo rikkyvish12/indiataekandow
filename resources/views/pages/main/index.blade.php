@@ -6,20 +6,93 @@ Home
 @section('content')
 <div class="main-content tkd-home">
 
-    {{-- ================= MODERN LIGHT OLYMPIC SPORTS HERO ================= --}}
-    <section class="tkd-hero" id="top" aria-label="Featured Taekwondo Highlights">
-        <div class="tkd-hero-bg-art" aria-hidden="true">
-            <div class="tkd-orb tkd-orb-red"></div>
-            <div class="tkd-orb tkd-orb-blue"></div>
-            <svg class="tkd-court-lines" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                <polygon points="980,40 1240,40 1370,220 1240,460 980,460 850,220" stroke="rgba(21,96,216,0.08)" stroke-width="2" fill="none"/>
-                <polygon points="1015,85 1205,85 1305,220 1205,415 1015,415 915,220" stroke="rgba(217,30,54,0.08)" stroke-width="1.5" fill="none"/>
-                <line x1="0" y1="540" x2="1440" y2="120" stroke="rgba(15,31,61,0.04)" stroke-width="1.5"/>
-            </svg>
+    {{-- ================= FULL-WIDTH MULTI-TRANSITION OLYMPIC HERO SLIDESHOW ================= --}}
+    @php
+        $heroSlides = [];
+        $seenImages = [];
+        $seenHashes = [];
+        $defaultDesc = 'Official national governing body for Olympic Taekwondo in India — nurturing athletes, coaches, and referees from grassroots dojangs to the global podium.';
+
+        // Helper to validate local paths, deduplicate by path & content hash, and cache-bust
+        $addHeroSlide = function ($path, $desc = null, $url = null, $btn = null) use (&$heroSlides, &$seenImages, &$seenHashes, $defaultDesc) {
+            $raw = trim((string) $path);
+            if ($raw === '' || $raw === 'text') {
+                return;
+            }
+            $normKey = strtolower(ltrim($raw, '/'));
+            if (isset($seenImages[$normKey])) {
+                return;
+            }
+
+            if (preg_match('#^https?://#i', $raw)) {
+                $finalUrl = $raw;
+            } else {
+                $rel = '/' . ltrim($raw, '/');
+                $full = public_path(ltrim($rel, '/'));
+                if (!is_file($full)) {
+                    return;
+                }
+                $hash = @md5_file($full);
+                if ($hash && isset($seenHashes[$hash])) {
+                    return;
+                }
+                if ($hash) {
+                    $seenHashes[$hash] = true;
+                }
+                $finalUrl = url($rel) . '?v=' . filemtime($full);
+            }
+
+            $seenImages[$normKey] = true;
+            $cleanDesc = trim(strip_tags((string) ($desc ?? '')));
+            $heroSlides[] = [
+                'image' => $finalUrl,
+                'desc'  => $cleanDesc !== '' ? \Illuminate\Support\Str::limit($cleanDesc, 175) : $defaultDesc,
+                'url'   => !empty($url) ? $url : url('/events/national_event'),
+                'btn'   => !empty($btn) ? $btn : 'Explore More',
+            ];
+        };
+
+        // 1. Primary Hero Background from Admin -> Home -> Defaults (fallback: built-in arena photo)
+        $primaryPath = (!empty($defaults) && !empty($defaults->background) && $defaults->background !== 'text')
+            ? $defaults->background
+            : '/images/hero-taekwondo-arena.jpg';
+        $addHeroSlide($primaryPath, $defaultDesc, url('/events/national_event'), 'Explore More');
+
+        // 2. Curated India Taekwondo Arena Action Slides
+        $addHeroSlide('/images/hero-taekwondo-arena-2.jpg', $defaultDesc, url('/events/national_event'), 'Explore More');
+        $addHeroSlide('/images/hero-taekwondo-arena-3.jpg', $defaultDesc, url('/events/national_event'), 'Explore More');
+
+        // 3. Additional slides uploaded from Admin -> Home -> Slider (auto-deduplicated & skips missing files)
+        if (!empty($sliders)) {
+            foreach ($sliders as $item) {
+                $addHeroSlide(
+                    $item->backgroundImage ?? '',
+                    $item->description ?? '',
+                    $item->url ?? '',
+                    $item->linkButtonText ?? ''
+                );
+            }
+        }
+
+        // Fallback safeguard
+        if (empty($heroSlides)) {
+            $addHeroSlide('/images/hero-taekwondo-arena.jpg', $defaultDesc, url('/events/national_event'), 'Explore More');
+        }
+    @endphp
+    <section class="tkd-hero tkd-hero-fullbg" id="top" aria-label="Featured Taekwondo Highlights">
+        <div class="tkd-hero-bg-slideshow" id="tkdHeroBgSlideshow" aria-hidden="true">
+            @foreach ($heroSlides as $i => $slide)
+                <div class="tkd-bg-slide {{ $i === 0 ? 'is-active' : '' }}"
+                     style="background-image: url('{{ $slide['image'] }}');"
+                     data-desc="{{ $slide['desc'] }}"
+                     data-url="{{ $slide['url'] }}"
+                     data-btn="{{ $slide['btn'] }}"></div>
+            @endforeach
         </div>
+        <div class="tkd-hero-scrim" aria-hidden="true"></div>
 
         <div class="container position-relative">
-            <div class="tkd-hero-grid">
+            <div class="tkd-hero-single">
                 <div class="tkd-hero-box" data-reveal>
                     <div class="tkd-hero-badge">
                         <span class="tkd-live-dot"></span>
@@ -29,7 +102,7 @@ Home
                         Empowering <span class="tkd-text-gradient">India Taekwondo</span> Champions
                     </h1>
                     <p class="tkd-hero-sub" id="heroSub">
-                        {{ count($sliders) && trim(strip_tags($sliders[0]->description)) !== '' ? \Illuminate\Support\Str::limit(strip_tags($sliders[0]->description), 175) : 'Official national governing body for Olympic Taekwondo in India — nurturing athletes, coaches, and referees from grassroots dojangs to the global podium.' }}
+                        {{ $heroSlides[0]['desc'] }}
                     </p>
                     <div class="tkd-hero-actions">
                         <a href="https://portal.indiataekwondo.com/register" target="_blank" rel="noopener noreferrer" class="tkd-btn tkd-btn-primary">
@@ -38,10 +111,10 @@ Home
                             <i class="fas fa-arrow-right tkd-btn-arrow"></i>
                         </a>
                         <a id="heroLink"
-                           href="{{ count($sliders) && $sliders[0]->url ? $sliders[0]->url : url('/events/national_event') }}"
+                           href="{{ $heroSlides[0]['url'] }}"
                            class="tkd-btn tkd-btn-glass"
-                           @if(count($sliders) && $sliders[0]->url) target="_blank" rel="noopener noreferrer" @endif>
-                           <span>{{ count($sliders) && $sliders[0]->linkButtonText ? $sliders[0]->linkButtonText : 'National Championships' }}</span>
+                           @if(preg_match('#^https?://#i', $heroSlides[0]['url'])) target="_blank" rel="noopener noreferrer" @endif>
+                           <span>{{ $heroSlides[0]['btn'] }}</span>
                            <i class="fas fa-arrow-right tkd-btn-arrow"></i>
                         </a>
                     </div>
@@ -70,53 +143,25 @@ Home
                         </div>
                     </div>
                 </div>
-
-                <div class="tkd-hero-stage" data-reveal="delay-1">
-                    <div class="tkd-stage-frame">
-                        <div class="tkd-hero-slides">
-                            @forelse ($sliders as $i => $item)
-                                <div class="tkd-slide {{ $i == 0 ? 'active' : '' }}"
-                                     style="background-image:url('{{ $item->backgroundImage }}')"
-                                     data-desc="{{ strip_tags($item->description) }}"
-                                     data-url="{{ $item->url }}"
-                                     data-btn="{{ $item->linkButtonText }}"></div>
-                            @empty
-                                <div class="tkd-slide active"
-                                     style="background-image:url('{{ asset('images/tae_win_1738566434.jpg') }}')"
-                                     data-desc="Official national governing body for Olympic Taekwondo in India — developing champions from grassroots dojangs to the global podium."
-                                     data-url="{{ url('taekwondo') }}"
-                                     data-btn="Explore Taekwondo"></div>
-                            @endforelse
-                        </div>
-
-                        <div class="tkd-float-chip top-left">
-                            <i class="fas fa-shield-alt"></i>
-                            <span>WT Recognized MNA</span>
-                        </div>
-                        <div class="tkd-float-chip bottom-right">
-                            <span class="tkd-chip-flag"><i></i><i></i><i></i></span>
-                            <span>Team India · Olympic Arena</span>
-                        </div>
-                    </div>
-
-                    @if(count($sliders) > 1)
-                    <div class="tkd-hero-controls">
-                        <div class="tkd-hero-dots" role="tablist" aria-label="Hero slides">
-                            @foreach ($sliders as $i => $item)
-                                <button type="button" class="{{ $i == 0 ? 'active' : '' }}" data-slide-to="{{ $i }}" aria-label="Go to slide {{ $i + 1 }}">
-                                    <span class="tkd-dot-fill"></span>
-                                </button>
-                            @endforeach
-                        </div>
-                        <div class="tkd-hero-arrows">
-                            <button type="button" class="tkd-arrow" data-slide-prev aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
-                            <button type="button" class="tkd-arrow" data-slide-next aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                    @endif
-                </div>
             </div>
         </div>
+
+        @if(count($heroSlides) > 1)
+        <div class="tkd-hero-bg-controls" aria-label="Hero slideshow controls">
+            <span class="tkd-slide-counter" id="heroSlideCounter">01 / {{ str_pad(count($heroSlides), 2, '0', STR_PAD_LEFT) }}</span>
+            <div class="tkd-bg-dots" role="tablist" aria-label="Hero background slides">
+                @foreach ($heroSlides as $i => $slide)
+                    <button type="button" class="tkd-bg-dot {{ $i === 0 ? 'is-active' : '' }}" data-bg-slide-to="{{ $i }}" aria-label="Go to slide {{ $i + 1 }}">
+                        <span class="tkd-bg-dot-fill"></span>
+                    </button>
+                @endforeach
+            </div>
+            <div class="tkd-bg-arrows">
+                <button type="button" class="tkd-bg-arrow" data-bg-prev aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="tkd-bg-arrow" data-bg-next aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+        @endif
     </section>
 
     {{-- ================= CLEAN LIGHT KINETIC TENETS RIBBON ================= --}}

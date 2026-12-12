@@ -233,6 +233,7 @@ $('#addAllFoldersNameToArrayButton').trigger('click');
     </script>
 
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
+        <script src="{{ url('/js/admin-upload-compress.js') }}?v=1"></script>
         @yield('script')
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
 

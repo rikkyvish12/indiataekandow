@@ -49,9 +49,8 @@ class SliderController extends Controller
         $validator = \Validator::make($request->all(), [
             'position' => 'required|unique:sliders,position',
             'url' => 'nullable|url',
-            'backgroundImage' =>'required|dimensions:min_width=1915,min_height=745,max_width=1925,max_height=755',
-            'playerImage'=>'nullable|dimensions:min_width=520,min_height=745,max_width=530,max_height=755'
-
+            'backgroundImage' => 'required|image|mimes:jpeg,jpg,png,webp|max:20480',
+            'playerImage' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:20480',
         ]);
         if ($validator->fails()) {
             // dd("in if");
@@ -88,7 +87,7 @@ class SliderController extends Controller
 
         if($request->hasFile('backgroundImage'))
         {
-            $slider_backgroundImage ='slider_'.$request->input('position').'.'.request()->backgroundImage->getClientOriginalExtension();
+            $slider_backgroundImage ='slider_'.$request->input('position').'_'.time().'.'.request()->backgroundImage->getClientOriginalExtension();
             request()->backgroundImage->move('storage/main/sliders/', $slider_backgroundImage);
             $slider->backgroundImage='/storage/main/sliders/'.$slider_backgroundImage;
         }
@@ -164,10 +163,8 @@ class SliderController extends Controller
         $validator = \Validator::make($request->all(), [
             'position' => 'required|unique:sliders,position,'.$id.',id',
             'url' => 'nullable|url',
-            'backgroundImage' =>'dimensions:min_width=1915,min_height=745,max_width=1925,max_height=755',
-            'playerImage'=>'nullable|dimensions:min_width=520,min_height=745,max_width=530,max_height=755'
-
-
+            'backgroundImage' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:20480',
+            'playerImage' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:20480',
         ]);
         if ($validator->fails()) {
             // dd("in if");
@@ -227,7 +224,7 @@ class SliderController extends Controller
 
         if($request->hasFile('backgroundImage'))
         {
-            $slider_backgroundImage ='slider_'.$request->input('position').'.'.request()->backgroundImage->getClientOriginalExtension();
+            $slider_backgroundImage ='slider_'.$request->input('position').'_'.time().'.'.request()->backgroundImage->getClientOriginalExtension();
             request()->backgroundImage->move('storage/main/sliders/', $slider_backgroundImage);
             $slider->backgroundImage='/storage/main/sliders/'.$slider_backgroundImage;
         }

@@ -64,7 +64,7 @@
                                         </div>
 
                                         <small class="text-danger">{{ $errors->first('backgroundImage') }}</small>
-                                        <p style="float: left">Upload Background Image file <span class="text-danger "  style="font-size:16pt;display: inline;">*</span> :<span style="color:#EDE04D"> ( Standard image resolution to be used :  approx 1920x750 ) </span> </p>
+                                        <p style="float: left">Upload Hero Slideshow Background Image <span class="text-danger "  style="font-size:16pt;display: inline;">*</span> :<span style="color:#EDE04D"> ( Recommended: 16:9 widescreen JPG/PNG/WebP, max 8MB ) </span> </p>
                                         <div class="custom-file mb-4">
                                             <input type="file" class="custom-file-input" id="backgroundImage" name="backgroundImage" style="cursor:pointer" {{ $errors->has('backgroundImage') ? ' has-error' : '' }}   accept="image/*">
                                             <label class="custom-file-label" for="customFile"  style="cursor:pointer">Choose Background Image file  </label>
