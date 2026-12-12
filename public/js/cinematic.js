@@ -96,13 +96,133 @@
     });
   }
 
-  /* ---------- Hero Action Slider (Auto-Progress + Swipe) ---------- */
+  /* ---------- Full-Width Hero Background Slideshow (Multi-Transition Engine) ---------- */
+  var bgSlides = document.querySelectorAll('#tkdHeroBgSlideshow .tkd-bg-slide');
+  var bgDots = document.querySelectorAll('[data-bg-slide-to]');
+  var bgPrev = document.querySelector('[data-bg-prev]');
+  var bgNext = document.querySelector('[data-bg-next]');
+  var bgCounter = document.getElementById('heroSlideCounter');
+  var heroSub = document.getElementById('heroSub');
+  var heroLink = document.getElementById('heroLink');
+
+  if (bgSlides.length > 1) {
+    var fxList = ['fx-diagonal', 'fx-kenburns', 'fx-iris', 'fx-glide', 'fx-curtain'];
+    var bgCur = 0;
+    var fxIdx = 0;
+    var bgTimer = null;
+    var leaveTimer = null;
+
+    var clearFxClasses = function (el) {
+      el.classList.remove('fx-kenburns', 'fx-diagonal', 'fx-glide', 'fx-iris', 'fx-curtain', 'is-leaving');
+    };
+
+    var pad2 = function (n) { return n < 10 ? '0' + n : String(n); };
+
+    var goToBgSlide = function (index) {
+      var nextIdx = (index + bgSlides.length) % bgSlides.length;
+      if (nextIdx === bgCur) return;
+
+      var prevSlide = bgSlides[bgCur];
+      var nextSlide = bgSlides[nextIdx];
+      var fx = fxList[fxIdx % fxList.length];
+      fxIdx++;
+
+      // Keep outgoing slide visible underneath while incoming slide animates over it
+      clearTimeout(leaveTimer);
+      bgSlides.forEach(function (s) {
+        if (s !== prevSlide && s !== nextSlide) {
+          s.classList.remove('is-active');
+          clearFxClasses(s);
+        }
+      });
+
+      clearFxClasses(prevSlide);
+      prevSlide.classList.remove('is-active');
+      prevSlide.classList.add('is-leaving');
+
+      clearFxClasses(nextSlide);
+      void nextSlide.offsetWidth;
+      nextSlide.classList.add('is-active');
+      if (!prefersReduced) {
+        nextSlide.classList.add(fx);
+      }
+
+      if (bgDots[bgCur]) bgDots[bgCur].classList.remove('is-active');
+      bgCur = nextIdx;
+      if (bgDots[bgCur]) {
+        void bgDots[bgCur].offsetWidth;
+        bgDots[bgCur].classList.add('is-active');
+      }
+      if (bgCounter) {
+        bgCounter.textContent = pad2(bgCur + 1) + ' / ' + pad2(bgSlides.length);
+      }
+
+      // Sync optional hero subtitle & secondary link
+      var desc = (nextSlide.dataset.desc || '').trim();
+      if (heroSub && desc) {
+        heroSub.textContent = desc.length > 175 ? desc.slice(0, 175) + '…' : desc;
+      }
+      if (heroLink && nextSlide.dataset.url) {
+        heroLink.href = nextSlide.dataset.url;
+        if (/^https?:\/\//i.test(nextSlide.dataset.url)) {
+          heroLink.setAttribute('target', '_blank');
+          heroLink.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          heroLink.removeAttribute('target');
+          heroLink.removeAttribute('rel');
+        }
+        var btnSpan = heroLink.querySelector('span');
+        if (btnSpan) {
+          btnSpan.textContent = nextSlide.dataset.btn || 'Explore More';
+        }
+      }
+
+      leaveTimer = setTimeout(function () {
+        prevSlide.classList.remove('is-leaving');
+      }, 1250);
+    };
+
+    var startBgAuto = function () {
+      clearInterval(bgTimer);
+      bgTimer = setInterval(function () { goToBgSlide(bgCur + 1); }, 6000);
+    };
+
+    bgDots.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        goToBgSlide(parseInt(btn.getAttribute('data-bg-slide-to'), 10) || 0);
+        startBgAuto();
+      });
+    });
+
+    if (bgPrev) {
+      bgPrev.addEventListener('click', function () { goToBgSlide(bgCur - 1); startBgAuto(); });
+    }
+    if (bgNext) {
+      bgNext.addEventListener('click', function () { goToBgSlide(bgCur + 1); startBgAuto(); });
+    }
+
+    // Touch swipe across hero section
+    var heroSection = document.getElementById('top');
+    if (heroSection) {
+      var swipeStartX = 0;
+      heroSection.addEventListener('touchstart', function (e) { swipeStartX = e.changedTouches[0].screenX; }, { passive: true });
+      heroSection.addEventListener('touchend', function (e) {
+        var delta = e.changedTouches[0].screenX - swipeStartX;
+        if (Math.abs(delta) > 45) {
+          goToBgSlide(delta < 0 ? bgCur + 1 : bgCur - 1);
+          startBgAuto();
+        }
+      }, { passive: true });
+    }
+
+    startBgAuto();
+  }
+
+  /* ---------- Legacy Hero Action Slider (Fallback) ---------- */
   var slides = document.querySelectorAll('.tkd-hero-slides .tkd-slide');
   var dots = document.querySelectorAll('[data-slide-to]');
   var prevBtn = document.querySelector('[data-slide-prev]');
   var nextBtn = document.querySelector('[data-slide-next]');
-  var heroSub = document.getElementById('heroSub');
-  var heroLink = document.getElementById('heroLink');
 
   if (slides.length > 0) {
     var cur = 0;

@@ -34,10 +34,10 @@
                                       </div>
                                         <small class="text-danger">{{ $errors->first('background') }}</small>
                                         <div class="custom-file mb-4" >
-                                            <input type="file" class="custom-file-input" id="bgimgInp" name="background"  style="cursor:pointer" {{ $errors->has('background') ? ' has-error' : '' }} >
-                                            <label class="custom-file-label" for="customFile" style="cursor:pointer">Choose Background Image file :<span style="color:#EDE04D"> ( Standard image resolution to be used : approx 1920x1157 ) </span></label>
+                                            <input type="file" class="custom-file-input" id="bgimgInp" name="background" accept="image/jpeg,image/png,image/webp" style="cursor:pointer" {{ $errors->has('background') ? ' has-error' : '' }} >
+                                            <label class="custom-file-label" for="bgimgInp" style="cursor:pointer">Choose Hero Background Image (Homepage) :<span style="color:#EDE04D"> ( Recommended: 16:9 widescreen JPG/PNG/WebP, max 8MB ) </span></label>
                                             <br><br>
-                                            <img src="{{ $defaults->background }}" id="bgImg" style="max-width: 20%" alt="">
+                                            <img src="{{ $defaults->background }}" id="bgImg" style="max-width: 340px; border-radius: 10px;" alt="Hero Background Preview">
                                         </div>
 
                                         <small class="text-danger">{{ $errors->first('banner') }}</small>
@@ -89,7 +89,7 @@
                                     
                                             <small class="text-danger">{{ $errors->first('background') }}</small>
                                             <div class="custom-file-container" data-upload-id="Imagepreview2">
-                                                <p style="float: left">Choose Background Image file :<span class="text-danger "  style="font-size:16pt;display: inline;">*</span>:<span style="color:#EDE04D">( Standard image resolution to be used : approx 1920x1157 ) </span>
+                                                <p style="float: left">Choose Hero Background Image (Homepage) <span class="text-danger "  style="font-size:16pt;display: inline;">*</span>:<span style="color:#EDE04D">( Recommended: 16:9 widescreen JPG/PNG/WebP, max 8MB ) </span>
                                                 </p>
                                                 <a href="javascript:void(0)" style="float: right" class="custom-file-container__image-clear" title="Clear Image">Clear Image
                                                 <i class="fa fa-times text-danger" aria-hidden="true"></i></a>

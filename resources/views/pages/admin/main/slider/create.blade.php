@@ -64,7 +64,7 @@
                                         <small class="text-danger">{{ $errors->first('backgroundImage') }}</small>
                                         <div class="custom-file-container" data-upload-id="Imagepreview1">
 
-                                            <p style="float: left">Upload Background Image file <span class="text-danger "  style="font-size:16pt;display: inline;">*</span> :<span style="color:#EDE04D"> ( Standard image resolution to be used :  approx 1920x750 ) </span> </p>
+                                            <p style="float: left">Upload Hero Slideshow Background Image <span class="text-danger "  style="font-size:16pt;display: inline;">*</span> :<span style="color:#EDE04D"> ( Recommended: 16:9 widescreen JPG/PNG/WebP, max 8MB ) </span> </p>
                                             <a href="javascript:void(0)" style="float: right" class="custom-file-container__image-clear" title="Clear Image">Clear Image
                                             <i class="fa fa-times text-danger" aria-hidden="true"></i></a>
                                             <label class="custom-file-container__custom-file" >
