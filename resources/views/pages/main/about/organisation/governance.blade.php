@@ -30,112 +30,99 @@
           <div class="news-details-wrap">
             <div class="news-large-post">
               <div class="post-txt">
-                <div class="point-table-widget">
-                  <table>
-                    <thead>
-                       <tr>
-                          <th>Sr. no.</th>
-                          <th>Name</th>
-                          <th>Designation</th>
-                          <th>Image</th>
-                       </tr>
-                    </thead>
-                    <tbody>
-                      @if (count($governance)>0)
-                        @foreach ($governance as $item)
-                        <tr>
-                          <td>{{ $no++ }}</td>
-                          <td>{{ str_ireplace('STRUCRURE', 'STRUCTURE', $item->name) }}</td>
-                          <td>{{ str_ireplace('STRUCRURE', 'STRUCTURE', $item->designation) }}</td>
-                          <td>
-                            <a target="_blank" rel="noopener noreferrer" href="{{ $item->image }}" title="Click to view full resolution image">
-                              <img src="{{ $item->image }}" alt="{{ str_ireplace('STRUCRURE', 'STRUCTURE', $item->name) }}" style="width: 160px; height: auto; max-height: 120px; object-fit: contain; border-radius: 6px; border: 1px solid #e2e6ef; display: block;" />
-                              <small style="display: inline-block; margin-top: 4px; font-size: 11px; color: #e81f3e;">View full size</small>
-                            </a>
-                          </td>
-                       </tr>
-                        @endforeach
-                        @else
-                       <tr>
-                          <td colspan="4" style="text-align: center">No governance added yet</td>
-                       </tr>
+                @php
+                    $structureItems = collect();
+                    $memberItems = collect();
+                    if (!empty($governance) && count($governance) > 0) {
+                        foreach ($governance as $item) {
+                            $cleanName = trim(str_ireplace('STRUCRURE', 'STRUCTURE', (string) ($item->name ?? '')));
+                            $cleanDesig = trim(str_ireplace('STRUCRURE', 'STRUCTURE', (string) ($item->designation ?? '')));
+                            $isStructure = preg_match('/structure|chart|organi[sz]ation|hierarchy/i', $cleanName . ' ' . $cleanDesig)
+                                || count($governance) === 1;
+                            $entry = (object) [
+                                'name'        => $cleanName ?: 'Taekwondo Structure',
+                                'designation' => $cleanDesig,
+                                'image'       => $item->image,
+                            ];
+                            if ($isStructure) {
+                                $structureItems->push($entry);
+                            } else {
+                                $memberItems->push($entry);
+                            }
+                        }
+                    }
+                @endphp
+
+                @if ($structureItems->isEmpty() && $memberItems->isEmpty())
+                  <div class="tkd-gov-empty">
+                    <i class="fas fa-sitemap"></i>
+                    <p>No governance information added yet.</p>
+                  </div>
+                @endif
+
+                {{-- Full-Page Organizational Structure Image Showcase --}}
+                @foreach ($structureItems as $sIdx => $struct)
+                  <div class="tkd-gov-structure-card">
+                    <div class="tkd-gov-structure-head">
+                      <div>
+                        <span class="tkd-gov-kicker">India Taekwondo &middot; Governance</span>
+                        <h2 class="tkd-gov-title">{{ $struct->name }}</h2>
+                        @if ($struct->designation && strcasecmp($struct->designation, $struct->name) !== 0)
+                          <p class="tkd-gov-sub">{{ $struct->designation }}</p>
+                        @endif
+                      </div>
+                      @if (!empty($struct->image))
+                        <div class="tkd-gov-actions">
+                          <button type="button" class="tkd-gov-btn is-primary" data-gov-zoom="{{ $struct->image }}" data-gov-title="{{ $struct->name }}">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Zoom View</span>
+                          </button>
+                          <a href="{{ $struct->image }}" target="_blank" rel="noopener noreferrer" class="tkd-gov-btn">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>Full Resolution</span>
+                          </a>
+                        </div>
+                      @endif
+                    </div>
+
+                    @if (!empty($struct->image))
+                      <div class="tkd-gov-diagram-wrap">
+                        <img src="{{ $struct->image }}"
+                             alt="{{ $struct->name }} — India Taekwondo Governance"
+                             class="tkd-gov-diagram-img"
+                             data-gov-zoom="{{ $struct->image }}"
+                             data-gov-title="{{ $struct->name }}">
+                        <div class="tkd-gov-hint">
+                          <i class="fas fa-expand-arrows-alt"></i> Click image to expand fullscreen
+                        </div>
+                      </div>
                     @endif
-                     {{-- <tr>
-                         <td>1</td>
-                         <td>Sunil Raghunath Purnapatre</td>
-                         <td>President</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                                                   <tr>
-                         <td>2</td>
-                         <td>Balasaheb Landge</td>
-                         <td>Vice President</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                                                   <tr>
-                         <td>3</td>
-                         <td>Rajesh Mishra</td>
-                         <td>Vice President</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                                                   <tr>
-                         <td>4</td>
-                         <td>                        Balvinayakam                             </td>
-                         <td>Vice President </td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                                                   <tr>
-                         <td>5</td>
-                         <td>                        Bipin Suryawanshi
-                         </td>
-                         <td>Vice President</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                                                   <tr>
-                         <td>6</td>
-                         <td>Vitthal Sampat Shirgaonkar  </td>
-                         <td>Gen. Secretary</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                                                   <tr>
-                         <td>7</td>
-                         <td>Jitendra Khasina </td>
-                         <td>Jt. Secretary</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                                                   <tr>
-                         <td>8</td>
-                         <td>Krishnaiah K.</td>
-                         <td>Jt. Secretary</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                                                   <tr>
-                         <td>9</td>
-                         <td>Vinay Marathe – </td>
-                         <td>Jt. Secretary</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                         <tr>
-                         <td>10</td>
-                         <td> Jitendra Sonyabapu Chabukswar </td>
-                         <td>Jt. Secretary</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                         <tr>
-                         <td>11</td>
-                         <td>  Satyavir Singh</td>
-                         <td>Treasurer</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr>
-                     <tr>
-                         <td>11</td>
-                         <td> Sunil Bharti</td>
-                         <td>Member</td>
-                         <td><img src="http://demo.taekwondoindia.com/storage/governance/auser.jpg" alt="image" style="width: 50px" /></td>
-                     </tr> --}}
-                 </tbody>
-                 </table>
-                 </div>
+                  </div>
+                @endforeach
+
+                {{-- Additional Governance Members (if added in Admin) --}}
+                @if ($memberItems->isNotEmpty())
+                  <div class="tkd-gov-members-section">
+                    <h3 class="tkd-gov-members-heading">Office Bearers &amp; Executive Members</h3>
+                    <div class="tkd-gov-members-grid">
+                      @foreach ($memberItems as $member)
+                        <div class="tkd-gov-member-card">
+                          @if (!empty($member->image))
+                            <div class="tkd-gov-member-photo">
+                              <img src="{{ $member->image }}" alt="{{ $member->name }}" loading="lazy">
+                            </div>
+                          @endif
+                          <div class="tkd-gov-member-info">
+                            <h4>{{ $member->name }}</h4>
+                            @if ($member->designation)
+                              <span>{{ $member->designation }}</span>
+                            @endif
+                          </div>
+                        </div>
+                      @endforeach
+                    </div>
+                  </div>
+                @endif
               </div>
             </div>
           </div>
@@ -147,4 +134,60 @@
   <!--End-->
 </div>
 <!--Main Content End-->
+
+{{-- Fullscreen Zoom Lightbox Modal --}}
+<div class="tkd-gov-lightbox" id="tkdGovLightbox" aria-hidden="true" role="dialog" aria-label="Governance Structure Fullscreen View">
+  <div class="tkd-gov-lb-bar">
+    <span id="tkdGovLbTitle">Taekwondo Structure</span>
+    <div class="tkd-gov-lb-btns">
+      <a href="#" id="tkdGovLbOpen" target="_blank" rel="noopener noreferrer" class="tkd-gov-lb-action">
+        <i class="fas fa-external-link-alt"></i> Open Original
+      </a>
+      <button type="button" id="tkdGovLbClose" class="tkd-gov-lb-close" aria-label="Close fullscreen view">&times;</button>
+    </div>
+  </div>
+  <div class="tkd-gov-lb-body">
+    <img src="" id="tkdGovLbImg" alt="India Taekwondo Governance Structure">
+  </div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('tkdGovLightbox');
+  var lbImg = document.getElementById('tkdGovLbImg');
+  var lbTitle = document.getElementById('tkdGovLbTitle');
+  var lbOpen = document.getElementById('tkdGovLbOpen');
+  var lbClose = document.getElementById('tkdGovLbClose');
+  if (!lb || !lbImg) return;
+
+  function openLb(src, title) {
+    lbImg.src = src;
+    if (lbTitle) lbTitle.textContent = title || 'Taekwondo Structure';
+    if (lbOpen) lbOpen.href = src;
+    lb.classList.add('is-open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLb() {
+    lb.classList.remove('is-open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-gov-zoom]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      openLb(el.getAttribute('data-gov-zoom'), el.getAttribute('data-gov-title'));
+    });
+  });
+
+  if (lbClose) lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target.classList.contains('tkd-gov-lb-body')) closeLb();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb();
+  });
+})();
+</script>
 @endsection
