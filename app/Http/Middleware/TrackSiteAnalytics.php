@@ -68,6 +68,9 @@ class TrackSiteAnalytics
             'getDistricts',
             'storage_symlink',
             '_debugbar',
+            'sitemap.xml',
+            'llms.txt',
+            'llms-full.txt',
         ];
 
         foreach ($excludedPrefixes as $prefix) {

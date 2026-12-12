@@ -2216,3 +2216,67 @@ body.cine footer .footer-widgets a.read-about:hover {
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   AEO / GEO FREQUENTLY ASKED QUESTIONS ACCORDION
+   ========================================================= */
+.tkd-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.tkd-faq-item {
+  background: var(--tkd-white);
+  border: 1px solid var(--tkd-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 31, 61, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.tkd-faq-item[open] {
+  border-color: rgba(29, 78, 216, 0.35);
+  box-shadow: 0 10px 26px rgba(15, 31, 61, 0.08);
+}
+.tkd-faq-q {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  cursor: pointer;
+  font-family: var(--tkd-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--tkd-navy);
+  line-height: 1.4;
+}
+.tkd-faq-q::-webkit-details-marker {
+  display: none;
+}
+.tkd-faq-icon {
+  font-size: 12px;
+  color: var(--tkd-blue);
+  flex-shrink: 0;
+  transition: transform 0.25s var(--tkd-ease), color 0.2s ease;
+}
+.tkd-faq-item[open] .tkd-faq-icon {
+  transform: rotate(180deg);
+  color: var(--tkd-red);
+}
+.tkd-faq-a {
+  padding: 0 20px 18px;
+  border-top: 1px solid var(--tkd-border);
+}
+.tkd-faq-a p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--tkd-ink);
+}
+@media (max-width: 991px) {
+  .tkd-faq-grid {
+    grid-template-columns: 1fr;
+  }
+}

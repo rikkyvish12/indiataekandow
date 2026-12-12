@@ -1,2 +1,39 @@
+# India Taekwondo — Robots & AI Crawler Policy (SEO + AEO + GEO)
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /event_admin
+Disallow: /event_admin/
+Disallow: /assoc_admin
+Disallow: /assoc_admin/
+Disallow: /login
+Disallow: /register
+Disallow: /password/
+Disallow: /account/
+Disallow: /analytics/
+Disallow: /home
+
+# Explicitly welcome AI Search & Answer Engines (GEO / AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Sitemap & LLM Knowledge Index
+Sitemap: https://indiataekwondo.com/sitemap.xml
+# LLMs: https://indiataekwondo.com/llms.txt
+# LLMs Full Digest: https://indiataekwondo.com/llms-full.txt
