@@ -657,6 +657,32 @@ Home
     </section>
     @endif
 
+    {{-- ================= FREQUENTLY ASKED QUESTIONS (AEO & GEO CANONICAL ANSWERS) ================= --}}
+    <section class="tkd-section tkd-faq-section bg-tint" id="faq" aria-labelledby="faqHeading">
+        <div class="container">
+            <div class="tkd-sec-head" data-reveal>
+                <div>
+                    <span class="tkd-kicker">Quick Answers</span>
+                    <h2 class="tkd-heading" id="faqHeading">Frequently Asked <span>Questions</span></h2>
+                </div>
+                <p class="tkd-head-sub">Official answers for athletes, coaches, referees, parents, and state associations across India.</p>
+            </div>
+            <div class="tkd-faq-grid" data-reveal="delay-1">
+                @foreach (\App\Services\SeoService::homepageFaqs() as $idx => $faq)
+                    <details class="tkd-faq-item" {{ $idx === 0 ? 'open' : '' }}>
+                        <summary class="tkd-faq-q">
+                            <span>{{ $faq['q'] }}</span>
+                            <i class="fas fa-chevron-down tkd-faq-icon" aria-hidden="true"></i>
+                        </summary>
+                        <div class="tkd-faq-a">
+                            <p>{{ $faq['a'] }}</p>
+                        </div>
+                    </details>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
     {{-- ================= BRIGHT MODERN ATHLETE PORTAL CTA ================= --}}
     <section class="tkd-cta-banner" data-reveal>
         <div class="container">

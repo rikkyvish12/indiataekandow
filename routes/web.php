@@ -26,6 +26,9 @@ Route::get('/storage_symlink', function () {
 Route::get('/getDistricts/{state_id}',[App\Http\Controllers\Admin\Main\DistrictAssociationController::class, 'getDistricts']);
 Route::post('/contactUs', [App\Http\Controllers\MainPagesController::class, 'contactUsController']);
 Route::post('/analytics/track', [App\Http\Controllers\AnalyticsTrackingController::class, 'track'])->name('analytics.track');
+Route::get('/sitemap.xml', [App\Http\Controllers\SeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/llms.txt', [App\Http\Controllers\SeoController::class, 'llms'])->name('seo.llms');
+Route::get('/llms-full.txt', [App\Http\Controllers\SeoController::class, 'llmsFull'])->name('seo.llms_full');
 Route::get('/certificate-authenticity', [App\Http\Controllers\MainPagesController::class, 'certificate_authenticity'])->name('certificate.authenticity');
 Route::get('/certificateauthenticity', function () {
     return redirect()->route('certificate.authenticity');

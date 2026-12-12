@@ -1,13 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-@if ($profile)
-<title>@yield('title') | {{ $profile->title }}</title>
-@else
-<title>@yield('title')</title>
-@endif
+@include('layouts.main.seo_head')
 @include('layouts.main.style')
 <style>
   div#social-links {
@@ -45,7 +41,7 @@ color: #fff;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=14">
+<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=15">
 </head>
 <body class="cine {{ \Request::is('/') ? 'cine-home' : '' }}">
 <!--Wrapper Start-->
@@ -133,7 +129,9 @@ color: #fff;
     <div class="tkd-scroll-progress" id="tkdScrollProgress" aria-hidden="true"></div>
   </header>
   <!--Header End-->
-  @yield('content')
+  <main id="main-content" role="main">
+    @yield('content')
+  </main>
   <!--Main Footer Start-->
   @include('layouts.main.footer')
   <!--Main Footer End-->
