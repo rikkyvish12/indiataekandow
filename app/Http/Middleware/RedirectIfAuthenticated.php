@@ -23,23 +23,18 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                $role = Auth::user()->role; 
-      
+                $role = optional(Auth::guard($guard)->user())->role;
+
                 switch ($role) {
-                  case 'admin':
-                    return '/admin/slider';
-                    break;
+                    case 'admin':
+                        return redirect('/admin/dashboard');
                     case 'event':
-                      return '/event_admin/event_list';
-                      break;
+                        return redirect('/event_admin/event_list');
                     case 'association':
-                      return '/assoc_admin/association_list';
-                      break;
-                  default:
-                    return '/login'; 
-                  break;
+                        return redirect('/assoc_admin/association_list');
+                    default:
+                        return redirect('/');
                 }
-             //   return redirect(RouteServiceProvider::HOME);
             }
         }
 
