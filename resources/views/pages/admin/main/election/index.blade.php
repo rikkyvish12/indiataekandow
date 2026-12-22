@@ -32,7 +32,7 @@
                                             <th style="width: 60px;">Order</th>
                                             <th>Category</th>
                                             <th>Title</th>
-                                            <th>Date</th>
+                                            <th>Date &amp; Time</th>
                                             <th>Document</th>
                                             <th>Status</th>
                                             <th style="width: 170px; text-align: center;">Action</th>
@@ -49,7 +49,12 @@
                                                         <div class="adm-cell-sub">{{ \Illuminate\Support\Str::limit(trim(strip_tags($item->description)), 90) }}</div>
                                                     @endif
                                                 </td>
-                                                <td>{{ $item->published_date ? $item->published_date->format('d M Y') : '—' }}</td>
+                                                <td style="white-space: nowrap;">
+                                                    @if ($item->formatted_published_time)
+                                                        <div><strong>{{ $item->formatted_published_time }}</strong></div>
+                                                    @endif
+                                                    <div>{{ $item->formatted_published_date ?: '—' }}</div>
+                                                </td>
                                                 <td>
                                                     @if ($item->document_file)
                                                         <a href="{{ url($item->document_file) }}" target="_blank" rel="noopener noreferrer">

@@ -45,21 +45,28 @@
                             </div>
 
                             <div class="row">
-                                <div class="col-md-4 form-group">
+                                <div class="col-md-3 form-group">
                                     <label for="published_date">Published Date</label>
                                     <input type="date" id="published_date" name="published_date" class="form-control"
                                            value="{{ old('published_date', optional($election->published_date)->format('Y-m-d')) }}">
                                     @error('published_date')<small class="text-danger">{{ $message }}</small>@enderror
                                 </div>
 
-                                <div class="col-md-4 form-group">
+                                <div class="col-md-3 form-group">
+                                    <label for="published_time">Published Time</label>
+                                    <input type="time" id="published_time" name="published_time" class="form-control"
+                                           value="{{ old('published_time', $election->publishedTimeForInput()) }}">
+                                    @error('published_time')<small class="text-danger">{{ $message }}</small>@enderror
+                                </div>
+
+                                <div class="col-md-3 form-group">
                                     <label for="display_order">Display Order</label>
                                     <input type="number" id="display_order" name="display_order" min="1" class="form-control"
                                            value="{{ old('display_order', $election->display_order) }}">
                                     @error('display_order')<small class="text-danger">{{ $message }}</small>@enderror
                                 </div>
 
-                                <div class="col-md-4 form-group">
+                                <div class="col-md-3 form-group">
                                     <label for="is_active">Visibility Status</label>
                                     <select id="is_active" name="is_active" class="form-control">
                                         <option value="1" {{ old('is_active', $election->is_active ? '1' : '0') == '1' ? 'selected' : '' }}>Published (Visible on Website)</option>

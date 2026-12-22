@@ -61,10 +61,19 @@
                   <article class="tkd-elec-card" data-elec-cat="{{ $item->category }}">
                     <div class="tkd-elec-card-top">
                       <span class="tkd-elec-badge">{{ $item->category }}</span>
-                      @if ($item->published_date)
+                      @if ($item->published_date || $item->published_time)
                         <span class="tkd-elec-date">
-                          <i class="far fa-calendar-alt"></i>
-                          {{ $item->published_date->format('d M Y') }}
+                          @if ($item->formatted_published_time)
+                            <i class="far fa-clock"></i>
+                            <span>{{ $item->formatted_published_time }}</span>
+                          @endif
+                          @if ($item->formatted_published_time && $item->formatted_published_date)
+                            <span aria-hidden="true">&middot;</span>
+                          @endif
+                          @if ($item->formatted_published_date)
+                            <i class="far fa-calendar-alt"></i>
+                            <span>{{ $item->formatted_published_date }}</span>
+                          @endif
                         </span>
                       @endif
                     </div>
