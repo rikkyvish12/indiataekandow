@@ -113,6 +113,7 @@ class MainPagesController extends Controller
             $elections = \App\Models\Election::where('is_active', true)
                 ->orderBy('display_order', 'asc')
                 ->orderByDesc('published_date')
+                ->orderByDesc('published_time')
                 ->orderByDesc('id')
                 ->get();
         }

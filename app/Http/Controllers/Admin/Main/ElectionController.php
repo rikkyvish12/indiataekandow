@@ -15,6 +15,7 @@ class ElectionController extends Controller
 
         $elections = Election::orderBy('display_order', 'asc')
             ->orderByDesc('published_date')
+            ->orderByDesc('published_time')
             ->orderByDesc('id')
             ->get();
 
@@ -38,6 +39,7 @@ class ElectionController extends Controller
             'title'          => ['required', 'string', 'max:255'],
             'category'       => ['required', 'string', 'max:80'],
             'published_date' => ['nullable', 'date'],
+            'published_time' => ['nullable', 'string', 'max:20'],
             'display_order'  => ['nullable', 'integer', 'min:1'],
             'description'    => ['nullable', 'string'],
             'document_file'  => ['nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png,webp', 'max:20480'],
@@ -47,7 +49,8 @@ class ElectionController extends Controller
         $election->term = '2027 - 2031';
         $election->category = $request->input('category');
         $election->title = trim($request->input('title'));
-        $election->published_date = $request->input('published_date') ?: now()->toDateString();
+        $election->published_date = $request->input('published_date') ?: now()->setTimezone('Asia/Kolkata')->toDateString();
+        $election->published_time = $request->filled('published_time') ? trim($request->input('published_time')) : null;
         $election->display_order = (int) ($request->input('display_order') ?: 1);
         $election->description = $request->input('description');
         $election->is_active = $request->boolean('is_active', true);
@@ -79,6 +82,7 @@ class ElectionController extends Controller
             'title'          => ['required', 'string', 'max:255'],
             'category'       => ['required', 'string', 'max:80'],
             'published_date' => ['nullable', 'date'],
+            'published_time' => ['nullable', 'string', 'max:20'],
             'display_order'  => ['nullable', 'integer', 'min:1'],
             'description'    => ['nullable', 'string'],
             'document_file'  => ['nullable', 'file', 'mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png,webp', 'max:20480'],
@@ -87,6 +91,7 @@ class ElectionController extends Controller
         $election->category = $request->input('category');
         $election->title = trim($request->input('title'));
         $election->published_date = $request->input('published_date') ?: $election->published_date;
+        $election->published_time = $request->filled('published_time') ? trim($request->input('published_time')) : null;
         $election->display_order = (int) ($request->input('display_order') ?: 1);
         $election->description = $request->input('description');
         $election->is_active = $request->boolean('is_active', false);
