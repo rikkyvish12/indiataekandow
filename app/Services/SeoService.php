@@ -130,6 +130,13 @@ class SeoService
                 'og_type'     => 'website',
                 'schema_type' => 'AboutPage',
             ],
+            '/election-2027-2031' => [
+                'title'       => 'Election 2027 - 2031 — Official Notices, Schedule & Electoral College | India Taekwondo',
+                'description' => 'Official India Taekwondo Election 2027 - 2031 notifications, electoral college list, nomination forms, returning officer notices, schedules, and results.',
+                'keywords'    => 'India Taekwondo Election 2027 - 2031, India Taekwondo electoral college, Taekwondo election India, nomination form India Taekwondo',
+                'og_type'     => 'website',
+                'schema_type' => 'CollectionPage',
+            ],
             '/secretariat' => [
                 'title'       => 'Secretariat | India Taekwondo',
                 'description' => 'Official Secretariat administration and leadership directory of India Taekwondo.',

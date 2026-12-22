@@ -7,7 +7,12 @@
           <li class="drop-down"> <a href="#">Organisation</a>
             <ul>
               {{-- <li><a href="{{ url('founding_president_message') }}">President Message</a></li> --}}
-              <li><a href="{{ url('governance') }}">Governance</a></li>
+              <li class="drop-down"> <a href="{{ url('governance') }}">Governance</a>
+                <ul>
+                  <li class="d-lg-none"><a href="{{ url('governance') }}">Governance Structure</a></li>
+                  <li><a href="{{ url('election-2027-2031') }}">Election 2027 - 2031</a></li>
+                </ul>
+              </li>
               <li><a href="{{ url('secretariat') }}">Secretariat</a></li>
               <li><a href="{{ url('management') }}">Management</a></li>
               <li><a href="{{ url('department') }}">Department</a></li>

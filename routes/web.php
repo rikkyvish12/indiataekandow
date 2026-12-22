@@ -39,6 +39,7 @@ Route::get('/', [App\Http\Controllers\MainPagesController::class, 'index']);
 Route::get('/taekwondo', [App\Http\Controllers\MainPagesController::class, 'taekwondo']);
 Route::get('/founding_president_message', [App\Http\Controllers\MainPagesController::class, 'founding_president_message']);
 Route::get('/governance', [App\Http\Controllers\MainPagesController::class, 'governance']);
+Route::get('/election-2027-2031', [App\Http\Controllers\MainPagesController::class, 'election'])->name('election.2027_2031');
 Route::get('/secretariat', [App\Http\Controllers\MainPagesController::class, 'secretariat']);
 Route::get('/management', [App\Http\Controllers\MainPagesController::class, 'management']);
 Route::get('/department', [App\Http\Controllers\MainPagesController::class, 'department']);
@@ -195,6 +196,7 @@ Route::namespace('App\Http\Controllers\Admin\Main')->prefix('admin')->middleware
     Route::resource('president_message', PresidentMessageController::class);
     Route::resource('secretariat', SecretariatController::class);
     Route::resource('governance', GovernanceController::class);
+    Route::resource('election', ElectionController::class);
     Route::resource('management', ManagementController::class);
     Route::resource('department', DepartmentController::class);
     Route::resource('patrons', PatronsController::class);

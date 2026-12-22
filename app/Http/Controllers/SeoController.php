@@ -32,6 +32,7 @@ class SeoController extends Controller
             ['loc' => $baseUrl . '/national_news', 'lastmod' => $today, 'changefreq' => 'daily', 'priority' => '0.8'],
             ['loc' => $baseUrl . '/international_news', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.7'],
             ['loc' => $baseUrl . '/governance', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.8'],
+            ['loc' => $baseUrl . '/election-2027-2031', 'lastmod' => $today, 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => $baseUrl . '/secretariat', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
             ['loc' => $baseUrl . '/management', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
             ['loc' => $baseUrl . '/department', 'lastmod' => $today, 'changefreq' => 'monthly', 'priority' => '0.7'],
@@ -153,6 +154,7 @@ class SeoController extends Controller
 - [Documents & Downloads]({$baseUrl}/documentsanddownloads): Official circulars, notices, calendars, and downloadable forms
 - [Certificate Authenticity]({$baseUrl}/certificate-authenticity): Online verification of India Taekwondo certificates
 - [Governance]({$baseUrl}/governance): Executive leadership and organizational framework
+- [Election 2027 - 2031]({$baseUrl}/election-2027-2031): Official election notifications, electoral college, nomination forms, schedules, and results
 - [Affiliated State & Member Associations]({$baseUrl}/members/full_member): Official directory of affiliated member associations
 - [Anti-Doping]({$baseUrl}/antidoping): WADA and NADA clean-sport compliance rules and procedures
 - [National News]({$baseUrl}/national_news): Official announcements, results, and press updates
