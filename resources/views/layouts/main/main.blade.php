@@ -41,7 +41,7 @@ color: #fff;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=16">
+<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=19">
 </head>
 <body class="cine {{ \Request::is('/') ? 'cine-home' : '' }}">
 <!--Wrapper Start-->
@@ -108,24 +108,37 @@ color: #fff;
       </div>
     </div>
     <!--topbar end-->
-    <!--Logo + Navbar Start-->
+    <!--Logo + Brand Bar Start-->
     <div class="logo-navbar">
       <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-2 col-sm-5">
-            @if ($defaults)
-            <div><a href="{{ url('/') }}"><img src="{{ $defaults->logo }}" style="width: 150px" alt="India Taekwondo" class="mt-1"></a></div>
-            @else
-            <div><a href="{{ url('/') }}"><img src="" style="width: 75px" alt="India Taekwondo" class="mt-1"></a></div>
+        <div class="tkd-brand-row">
+          <a href="{{ url('/') }}" class="tkd-brand-identity">
+            @if ($defaults && !empty($defaults->logo))
+              <img src="{{ $defaults->logo }}" alt="India Taekwondo" class="tkd-brand-logo">
             @endif
-          </div>
-          <div class="col-md-10 col-sm-7">
-           @include('layouts.main.navbar')
+            <div class="tkd-brand-text">
+              <span class="tkd-brand-name">India Taekwondo</span>
+              <span class="tkd-brand-sub">Official Website – National Sports Federation</span>
+            </div>
+          </a>
+          <div class="tkd-header-utilities">
+            <a href="{{ url('contact') }}" class="tkd-util-link">Contact Us</a>
+            <a href="{{ url('documentsanddownloads') }}" class="tkd-util-link">Downloads</a>
+            <a href="{{ url('policies') }}" class="tkd-util-link">Policies</a>
+            <a href="https://portal.indiataekwondo.com/register" target="_blank" rel="noopener noreferrer" class="tkd-header-uid-btn">
+              <i class="fas fa-id-card"></i> UID Registration
+            </a>
           </div>
         </div>
       </div>
+      <!-- 12-Section Main NSF Navigation Bar -->
+      <div class="tkd-nav-bar">
+        <div class="container">
+          @include('layouts.main.navbar')
+        </div>
+      </div>
     </div>
-    <!--Logo + Navbar End-->
+    <!--Logo + Brand Bar End-->
     <div class="tkd-scroll-progress" id="tkdScrollProgress" aria-hidden="true"></div>
   </header>
   <!--Header End-->

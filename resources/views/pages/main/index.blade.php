@@ -178,46 +178,6 @@ Home
         </div>
     </div>
 
-    {{-- ================= INTERACTIVE QUICK ACCESS BENTO BAR ================= --}}
-    <section class="tkd-quickbar" aria-label="Quick Links">
-        <div class="container">
-            <div class="tkd-quick-grid">
-                <a href="{{ url('/events/national_event') }}" class="tkd-quick-item tkd-spotlight" data-reveal>
-                    <span class="tkd-q-ico red"><i class="fas fa-trophy"></i></span>
-                    <div>
-                        <strong>National Events</strong>
-                        <span>Championships &amp; calendar</span>
-                    </div>
-                    <i class="fas fa-arrow-right tkd-q-arrow"></i>
-                </a>
-                <a href="{{ isset($rules) && count($rules) ? url('rulesandregulations/'.$rules->sortBy('name')->first()->name) : url('rulesandregulations') }}" class="tkd-quick-item tkd-spotlight" data-reveal="delay-1">
-                    <span class="tkd-q-ico blue"><i class="fas fa-gavel"></i></span>
-                    <div>
-                        <strong>Competition Rules</strong>
-                        <span>Kyorugi, Poomsae &amp; Para</span>
-                    </div>
-                    <i class="fas fa-arrow-right tkd-q-arrow"></i>
-                </a>
-                <a href="{{ url('documentsanddownloads') }}" class="tkd-quick-item tkd-spotlight" data-reveal="delay-2">
-                    <span class="tkd-q-ico slate"><i class="fas fa-file-alt"></i></span>
-                    <div>
-                        <strong>Circulars &amp; Forms</strong>
-                        <span>Official notices &amp; downloads</span>
-                    </div>
-                    <i class="fas fa-arrow-right tkd-q-arrow"></i>
-                </a>
-                <a href="https://portal.indiataekwondo.com/register" target="_blank" rel="noopener noreferrer" class="tkd-quick-item highlight" data-reveal="delay-3">
-                    <span class="tkd-q-ico white"><i class="fas fa-user-plus"></i></span>
-                    <div>
-                        <strong>UID Registration</strong>
-                        <span>Athlete, Coach &amp; Referee ID</span>
-                    </div>
-                    <i class="fas fa-external-link-alt tkd-q-arrow"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
     {{-- ================= LATEST NEWS & CHAMPIONSHIP UPDATES ================= --}}
     @if(count($news) > 0)
     <section class="tkd-section tkd-news-section" id="news">

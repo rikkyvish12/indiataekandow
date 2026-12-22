@@ -395,4 +395,16 @@
       btn.addEventListener('mouseenter', function () { selectBelt(btn); });
     });
   }
+
+  /* ---------- 23-Point Transparency Disclosure Filter ---------- */
+  var filterInput = document.getElementById('tkdDisclosureFilter');
+  var filterTable = document.getElementById('tkdDisclosureTable');
+  if (filterInput && filterTable) {
+    filterInput.addEventListener('input', function () {
+      var q = filterInput.value.trim().toLowerCase();
+      filterTable.querySelectorAll('tbody tr').forEach(function (row) {
+        row.style.display = row.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+      });
+    });
+  }
 })();
