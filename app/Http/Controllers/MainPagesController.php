@@ -106,6 +106,18 @@ class MainPagesController extends Controller
     {
         return view('pages.main.about.organisation.governance')->with('governance',Governance::orderBy('position','asc')->get());
     }
+    public function election()
+    {
+        $elections = collect();
+        if (\App\Models\Election::ensureTableExists()) {
+            $elections = \App\Models\Election::where('is_active', true)
+                ->orderBy('display_order', 'asc')
+                ->orderByDesc('published_date')
+                ->orderByDesc('id')
+                ->get();
+        }
+        return view('pages.main.about.organisation.election', compact('elections'));
+    }
     public function secretariat()
     {
         $msg=Secretariat::orderBy('created_at','desc')->first();
