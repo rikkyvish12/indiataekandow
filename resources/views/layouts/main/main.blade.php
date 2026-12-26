@@ -41,7 +41,7 @@ color: #fff;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=21">
+<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=22">
 </head>
 <body class="cine {{ \Request::is('/') ? 'cine-home' : '' }}">
 <!--Wrapper Start-->
@@ -152,6 +152,7 @@ color: #fff;
 <!--Wrapper End-->
 <!-- Optional JavaScript -->
 @include('layouts.main.script')
+@include('layouts.main.ai_agent_widget')
 
 </body>
 </html>
