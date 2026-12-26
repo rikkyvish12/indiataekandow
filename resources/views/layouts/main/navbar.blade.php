@@ -17,6 +17,7 @@
           <li><a href="{{ url('governance') }}">Office Bearers &amp; Structure</a></li>
           <li><a href="{{ url('committee_commission') }}">Committees &amp; Commissions</a></li>
           <li><a href="{{ url('governance/elections') }}">Elections &amp; Electoral College</a></li>
+          <li><a href="{{ url('election-2027-2031') }}">Election 2027 - 2031</a></li>
           <li><a href="{{ url('secretariat') }}">Secretariat</a></li>
           <li><a href="{{ url('management') }}">Management</a></li>
           <li><a href="{{ url('department') }}">Department</a></li>

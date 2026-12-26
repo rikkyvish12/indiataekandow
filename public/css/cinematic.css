@@ -321,9 +321,52 @@ body.cine .main-nav .drop-down ul a {
   border-radius: 8px;
   transition: background 0.18s ease, color 0.18s ease;
 }
-body.cine .main-nav .drop-down ul a:hover {
+body.cine .main-nav .drop-down ul a:hover,
+body.cine .main-nav .drop-down ul li:hover > a {
   color: var(--tkd-red) !important;
   background: var(--tkd-red-soft);
+}
+
+/* Nested Submenus (Level 2: Organisation & Level 3: Governance -> Election 2027 - 2031)
+   Aligned pixel-exact horizontally beside their parent item */
+body.cine .main-nav .drop-down .drop-down {
+  position: relative !important;
+}
+body.cine .main-nav .drop-down .drop-down > a {
+  position: relative;
+  padding-right: 32px !important;
+}
+body.cine .main-nav .drop-down .drop-down > a::after {
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 1;
+}
+body.cine .main-nav .drop-down .drop-down > ul {
+  top: -9px !important;
+  left: calc(100% + 10px) !important;
+  margin: 0 !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease !important;
+}
+body.cine .main-nav .drop-down .drop-down > ul::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -14px;
+  width: 14px;
+}
+body.cine .main-nav .drop-down .drop-down:hover > ul {
+  top: -9px !important;
+  left: calc(100% + 10px) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateX(0);
 }
 
 /* Light Mobile Drawer & High-Contrast Toggle */
@@ -3015,5 +3058,179 @@ body.cine footer .footer-widgets a.read-about:hover {
 @media (max-width: 575px) {
   .tkd-gov-members-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   ELECTION 2027 - 2031 PUBLIC PAGE
+   ========================================================= */
+.tkd-elec-shell {
+  background: #ffffff;
+  border: 1px solid var(--tkd-border);
+  border-radius: 18px;
+  padding: 28px 30px 32px;
+  box-shadow: 0 12px 34px rgba(15, 31, 61, 0.06);
+}
+.tkd-elec-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--tkd-border);
+  margin-bottom: 22px;
+}
+.tkd-elec-lead {
+  max-width: 720px;
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--tkd-muted);
+}
+.tkd-elec-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--tkd-tint);
+  border: 1px solid var(--tkd-border-strong);
+  color: var(--tkd-navy);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tkd-elec-stat-pill i {
+  color: var(--tkd-blue);
+}
+.tkd-elec-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.tkd-elec-filter {
+  border: 1px solid var(--tkd-border-strong);
+  background: #ffffff;
+  color: var(--tkd-ink);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.tkd-elec-filter:hover {
+  border-color: var(--tkd-blue);
+  color: var(--tkd-blue);
+}
+.tkd-elec-filter.is-active {
+  background: var(--tkd-blue);
+  border-color: var(--tkd-blue);
+  color: #ffffff;
+}
+.tkd-elec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tkd-elec-card {
+  border: 1px solid var(--tkd-border);
+  border-radius: 15px;
+  padding: 20px 22px;
+  background: #fafcff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.tkd-elec-card:hover {
+  border-color: rgba(29, 78, 216, 0.35);
+  box-shadow: 0 10px 24px rgba(15, 31, 61, 0.06);
+  transform: translateY(-1px);
+}
+.tkd-elec-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tkd-elec-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(29, 78, 216, 0.10);
+  color: var(--tkd-blue);
+  font-size: 12px;
+  font-weight: 500;
+}
+.tkd-elec-date {
+  font-size: 12.5px;
+  color: var(--tkd-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tkd-elec-card-title {
+  font-family: var(--tkd-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--tkd-navy);
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+.tkd-elec-card-body {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--tkd-ink);
+  margin-bottom: 14px;
+}
+.tkd-elec-card-body p:last-child {
+  margin-bottom: 0;
+}
+.tkd-elec-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--tkd-border);
+}
+.tkd-elec-empty {
+  text-align: center;
+  padding: 46px 20px;
+}
+.tkd-elec-empty-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: var(--tkd-tint);
+  color: var(--tkd-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+.tkd-elec-empty h3 {
+  font-family: var(--tkd-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--tkd-navy);
+  margin: 0 0 8px;
+}
+.tkd-elec-empty p {
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--tkd-muted);
+}
+@media (max-width: 767px) {
+  .tkd-elec-shell {
+    padding: 20px 16px 24px;
+  }
+  .tkd-elec-card {
+    padding: 16px;
   }
 }

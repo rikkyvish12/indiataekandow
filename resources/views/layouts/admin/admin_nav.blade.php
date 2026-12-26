@@ -54,6 +54,7 @@
                     <ul class="collapse list-unstyled sub-submenu" id="sub-sub-category" data-parent="#menu"> 
                         {{-- <li><a href="{{ route('admin.president_message.index') }}">President Message</a></li> --}}
                         <li><a href="{{ route('admin.governance.index') }}">Governance</a></li>
+                        <li><a href="{{ route('admin.election.index') }}">Election 2027 - 2031</a></li>
                         <li><a href="{{ route('admin.secretariat.index') }}">Secretariat</a></li>
                         <li><a href="{{ route('admin.management.index') }}">Management</a></li>
                         <li><a href="{{ route('admin.department.index') }}">Department</a></li>
