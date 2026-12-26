@@ -30,4 +30,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'gemini' => [
+        'api_key'        => env('GEMINI_API_KEY'),
+        'model'          => env('GEMINI_MODEL', 'gemini-helium'),
+        'api_version'    => env('GEMINI_API_VERSION', 'v1'),
+        'thinking_level' => env('GEMINI_THINKING_LEVEL', 'low'),
+        'timeout'        => (int) env('GEMINI_TIMEOUT', 45),
+    ],
+
 ];
