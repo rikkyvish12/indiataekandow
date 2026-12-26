@@ -625,10 +625,11 @@ body.cine .mobile-nav-toggle i {
 
 /* Full-width admin-managed hero background slideshow with multi-effect transitions */
 .tkd-hero.tkd-hero-fullbg {
-  min-height: 550px;
-  padding: 64px 0 74px;
+  min-height: clamp(500px, 62vh, 640px);
+  padding: 56px 0 68px;
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   background: #0f1f3d;
 }
 .tkd-hero-bg-slideshow {
@@ -641,7 +642,7 @@ body.cine .mobile-nav-toggle i {
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: 62% center;
+  background-position: center center;
   background-repeat: no-repeat;
   opacity: 0;
   z-index: 0;
@@ -706,20 +707,30 @@ body.cine .mobile-nav-toggle i {
   inset: 0;
   z-index: 3;
   background: linear-gradient(
-    98deg,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(255, 255, 255, 0.86) 36%,
-    rgba(255, 255, 255, 0.44) 56%,
-    rgba(255, 255, 255, 0.06) 76%,
-    rgba(15, 31, 61, 0.08) 100%
+    90deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.80) 28%,
+    rgba(255, 255, 255, 0.36) 46%,
+    rgba(255, 255, 255, 0.0) 64%
   );
   pointer-events: none;
 }
+.tkd-hero.tkd-hero-fullbg > .tkd-hero-inner,
 .tkd-hero.tkd-hero-fullbg > .container {
+  position: relative;
   z-index: 4;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 clamp(20px, 4vw, 64px);
 }
 .tkd-hero-single {
-  max-width: 580px;
+  max-width: 540px;
+  margin: 0;
+  text-align: left;
+}
+.tkd-hero-box {
+  text-align: left;
 }
 .tkd-hero.tkd-hero-fullbg .tkd-hero-badge {
   background: rgba(255, 255, 255, 0.94);

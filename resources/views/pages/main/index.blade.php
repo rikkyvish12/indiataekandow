@@ -91,7 +91,7 @@ Home
         </div>
         <div class="tkd-hero-scrim" aria-hidden="true"></div>
 
-        <div class="container position-relative">
+        <div class="tkd-hero-inner position-relative">
             <div class="tkd-hero-single">
                 <div class="tkd-hero-box" data-reveal>
                     <div class="tkd-hero-badge">
