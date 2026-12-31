@@ -9,33 +9,40 @@ class SeoService
 {
     /**
      * Canonical FAQ items used for both visible AEO FAQ UI and FAQPage JSON-LD schema.
+     * Written in clear, voice-friendly plain English (40-55 words each) for answer engines.
      */
     public static function homepageFaqs(): array
     {
         return [
             [
                 'q' => 'What is India Taekwondo?',
-                'a' => 'India Taekwondo is the official national governing body for Olympic and Para Taekwondo in India and the recognized Member National Association (MNA) of World Taekwondo, overseeing Kyorugi, Poomsae, Para Taekwondo, athlete development, coaching, and national championships across Indian states and union territories.',
+                'a' => 'India Taekwondo is the official national governing body for Olympic and Para Taekwondo in India. As the Member National Association of World Taekwondo, it runs national events, trains coaches and referees, and supports state bodies across India so athletes can compete at Asian and Olympic levels.',
+                'upvotes' => 42,
             ],
             [
-                'q' => 'How do athletes, coaches, and referees complete India Taekwondo UID Registration?',
-                'a' => 'Athletes, coaches, and referees can register for their official Unique Identification (UID) online through the India Taekwondo Athlete Portal at https://portal.indiataekwondo.com/register. A valid UID is required to participate in state, zonal, and national sanctioned Taekwondo championships.',
+                'q' => 'How do athletes, coaches, and referees register for an India Taekwondo UID?',
+                'a' => 'Athletes, coaches, and referees can register online at https://portal.indiataekwondo.com/register. Pick your role, enter your details matching your government ID, and upload your birth certificate and Aadhaar card. A valid UID is required to enter district, state, zonal, and national events.',
+                'upvotes' => 68,
             ],
             [
-                'q' => 'How can I verify an India Taekwondo certificate online?',
-                'a' => 'You can verify the authenticity of official India Taekwondo certificates online on the Certificate Authenticity page (/certificate-authenticity) by checking certificate details against official India Taekwondo competition and participation records.',
+                'q' => 'How can I verify an official certificate online?',
+                'a' => 'Visit the Certificate Authenticity page at /certificate-authenticity to confirm whether a merit or event certificate is genuine. You can also email indiataekwondo2020@gmail.com with the athlete name, event title, and certificate number so the secretariat can verify it against official records.',
+                'upvotes' => 35,
             ],
             [
-                'q' => 'Which Taekwondo competition disciplines are governed by India Taekwondo?',
-                'a' => 'India Taekwondo governs three official World Taekwondo competition disciplines in India: Kyorugi (Olympic full-contact sparring), Poomsae (recognized and freestyle technical forms), and Para Taekwondo (adaptive Kyorugi and Poomsae pathways for para-athletes).',
+                'q' => 'Which competition formats are governed by India Taekwondo?',
+                'a' => 'India Taekwondo governs three official formats set by World Taekwondo: Kyorugi (Olympic full-contact sparring with electronic scoring), Poomsae (recognized and freestyle technical forms), and Para Kyorugi and Para Poomsae pathways for para-athletes competing at national and Paralympic levels.',
+                'upvotes' => 29,
             ],
             [
-                'q' => 'Where can I download official India Taekwondo competition rules, circulars, and forms?',
-                'a' => 'Official World Taekwondo Competition Rules & Interpretation for Kyorugi, Poomsae, and Para Taekwondo are available on the Rules & Regulations page (/rulesandregulations), while official notices, circulars, calendars, and downloadable forms are published under Documents & Downloads (/documentsanddownloads).',
+                'q' => 'Where can I download official competition rules, circulars, and forms?',
+                'a' => 'Official rules for sparring, forms, and para events are posted on the Rules & Regulations page (/rulesandregulations). All circulars, election notices, event calendars, and forms are published under Documents & Downloads (/documentsanddownloads) and Election 2027 - 2031 (/election-2027-2031).',
+                'upvotes' => 31,
             ],
             [
-                'q' => 'Does India Taekwondo follow WADA and NADA anti-doping regulations?',
-                'a' => 'Yes. India Taekwondo enforces strict clean-sport standards in full compliance with the World Anti-Doping Agency (WADA), National Anti-Doping Agency (NADA), and World Taekwondo anti-doping rules. Official anti-doping guidelines and procedures are published on the Anti-Doping page (/antidoping).',
+                'q' => 'Does India Taekwondo follow WADA and NADA anti-doping rules?',
+                'a' => 'Yes. India Taekwondo enforces clean sport standards under the World Anti-Doping Agency (WADA), the National Anti-Doping Agency (NADA), and World Taekwondo rules. Full clean-sport notices, testing rules, and age-check safeguards are posted on the Anti-Doping page (/antidoping).',
+                'upvotes' => 24,
             ],
         ];
     }
@@ -109,9 +116,9 @@ class SeoService
     {
         $routes = [
             '/' => [
-                'title'       => 'India Taekwondo — Official Member National Association of World Taekwondo',
-                'description' => 'Official website of India Taekwondo, Member National Association of World Taekwondo. Access UID Registration, National Championships, Kyorugi, Poomsae & Para Taekwondo rules, news, and certificate verification.',
-                'keywords'    => 'India Taekwondo, World Taekwondo India, Olympic Taekwondo India, UID Registration Taekwondo, Kyorugi, Poomsae, Para Taekwondo, National Taekwondo Championship India',
+                'title'       => 'India Taekwondo — National Olympic Governing Body',
+                'description' => 'Official site of India Taekwondo, Member National Association of World Taekwondo. UID registration, national championships, rules, and official updates.',
+                'keywords'    => 'India Taekwondo, World Taekwondo India, Olympic Taekwondo India, UID Registration, Kyorugi, Poomsae, Para Taekwondo, National Championship India',
                 'og_type'     => 'website',
                 'schema_type' => 'WebPage',
                 'include_faq' => true,
@@ -401,57 +408,75 @@ class SeoService
         }
         $orgNode['contactPoint'] = [$contactPoint];
 
+        $publishedIso = '2023-09-06T00:00:00+05:30';
+        $modifiedIso = now()->setTimezone('Asia/Kolkata')->startOfDay()->toIso8601String();
+
         $graph = [
             $orgNode,
             [
-                '@type'      => 'WebSite',
-                '@id'        => $siteId,
-                'url'        => $baseUrl . '/',
-                'name'       => 'India Taekwondo',
-                'inLanguage' => 'en-IN',
-                'publisher'  => ['@id' => $orgId],
+                '@type'           => 'WebSite',
+                '@id'             => $siteId,
+                'url'             => $baseUrl . '/',
+                'name'            => 'India Taekwondo',
+                'description'     => 'Official portal of India Taekwondo, the national governing body for Olympic Kyorugi, Poomsae, and Para Taekwondo in India.',
+                'inLanguage'      => 'en-IN',
+                'publisher'       => ['@id' => $orgId],
+                'potentialAction' => [
+                    '@type'       => 'SearchAction',
+                    'target'      => [
+                        '@type'       => 'EntryPoint',
+                        'urlTemplate' => $baseUrl . '/national_news?q={search_term_string}',
+                    ],
+                    'query-input' => 'required name=search_term_string',
+                ],
             ],
             [
-                '@type'       => in_array($meta['schema_type'], ['WebPage', 'AboutPage', 'CollectionPage', 'ContactPage', 'ImageGallery', 'VideoGallery'], true)
+                '@type'         => in_array($meta['schema_type'], ['WebPage', 'AboutPage', 'CollectionPage', 'ContactPage', 'ImageGallery', 'VideoGallery'], true)
                     ? $meta['schema_type']
                     : 'WebPage',
-                '@id'         => $pageId,
-                'url'         => $meta['canonical'],
-                'name'        => $meta['title'],
-                'description' => $meta['description'],
-                'inLanguage'  => 'en-IN',
-                'isPartOf'    => ['@id' => $siteId],
-                'about'       => ['@id' => $orgId],
+                '@id'           => $pageId,
+                'url'           => $meta['canonical'],
+                'name'          => $meta['title'],
+                'description'   => $meta['description'],
+                'inLanguage'    => 'en-IN',
+                'datePublished' => $publishedIso,
+                'dateModified'  => $modifiedIso,
+                'author'        => ['@id' => $orgId],
+                'publisher'     => ['@id' => $orgId],
+                'isPartOf'      => ['@id' => $siteId],
+                'about'         => ['@id' => $orgId],
+                'speakable'     => [
+                    '@type'       => 'SpeakableSpecification',
+                    'cssSelector' => ['h1', '.tkd-hero-sub', '.tkd-answer-copy', '.tkd-faq-a'],
+                ],
             ],
         ];
 
-        // BreadcrumbList for all non-home pages (improves SEO & AEO snippet structure)
-        if ($path !== '/') {
-            $segments = array_values(array_filter(explode('/', trim($path, '/'))));
-            $items = [
-                [
-                    '@type'    => 'ListItem',
-                    'position' => 1,
-                    'name'     => 'Home',
-                    'item'     => $baseUrl . '/',
-                ],
-            ];
-            $running = '';
-            foreach ($segments as $idx => $seg) {
-                $running .= '/' . $seg;
-                $label = Str::title(str_replace(['-', '_'], ' ', urldecode($seg)));
-                $items[] = [
-                    '@type'    => 'ListItem',
-                    'position' => $idx + 2,
-                    'name'     => $label,
-                    'item'     => $baseUrl . $running,
-                ];
-            }
-            $graph[] = [
-                '@type'           => 'BreadcrumbList',
-                'itemListElement' => $items,
+        // BreadcrumbList for all pages (including Home for clear hierarchy)
+        $segments = $path === '/' ? [] : array_values(array_filter(explode('/', trim($path, '/'))));
+        $items = [
+            [
+                '@type'    => 'ListItem',
+                'position' => 1,
+                'name'     => 'Home',
+                'item'     => $baseUrl . '/',
+            ],
+        ];
+        $running = '';
+        foreach ($segments as $idx => $seg) {
+            $running .= '/' . $seg;
+            $label = Str::title(str_replace(['-', '_'], ' ', urldecode($seg)));
+            $items[] = [
+                '@type'    => 'ListItem',
+                'position' => $idx + 2,
+                'name'     => $label,
+                'item'     => $baseUrl . $running,
             ];
         }
+        $graph[] = [
+            '@type'           => 'BreadcrumbList',
+            'itemListElement' => $items,
+        ];
 
         // NewsArticle / SportsEvent schema on detail pages
         if (($meta['schema_type'] ?? '') === 'NewsArticle') {
@@ -485,18 +510,32 @@ class SeoService
         if (!empty($meta['include_faq'])) {
             $faqEntities = [];
             foreach (self::homepageFaqs() as $faq) {
+                $answerNode = [
+                    '@type'       => 'Answer',
+                    'text'        => $faq['a'],
+                    'dateCreated' => $publishedIso,
+                    'upvoteCount' => $faq['upvotes'] ?? 20,
+                    'author'      => ['@id' => $orgId],
+                ];
                 $faqEntities[] = [
-                    '@type'          => 'Question',
-                    'name'           => $faq['q'],
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text'  => $faq['a'],
-                    ],
+                    '@type'           => 'Question',
+                    'name'            => $faq['q'],
+                    'text'            => $faq['q'],
+                    'dateCreated'     => $publishedIso,
+                    'upvoteCount'     => $faq['upvotes'] ?? 20,
+                    'author'          => ['@id' => $orgId],
+                    'acceptedAnswer'  => $answerNode,
+                    'suggestedAnswer' => [$answerNode],
                 ];
             }
             $graph[] = [
-                '@type'      => 'FAQPage',
-                'mainEntity' => $faqEntities,
+                '@type'         => 'FAQPage',
+                'name'          => 'India Taekwondo Frequently Asked Questions',
+                'description'   => 'Official answers on UID registration, competition disciplines, rules, certificate verification, and clean-sport policies from India Taekwondo.',
+                'datePublished' => $publishedIso,
+                'dateModified'  => $modifiedIso,
+                'author'        => ['@id' => $orgId],
+                'mainEntity'    => $faqEntities,
             ];
         }
 

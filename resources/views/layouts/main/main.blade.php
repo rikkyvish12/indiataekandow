@@ -41,9 +41,10 @@ color: #fff;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=18">
+<link rel="stylesheet" href="{{ url('css/cinematic.css') }}?v=23">
 </head>
 <body class="cine {{ \Request::is('/') ? 'cine-home' : '' }}">
+<a href="#main-content" class="tkd-skip-link">Skip to main content</a>
 <!--Wrapper Start-->
 <div class="wrapper gray-bg">
 
@@ -83,13 +84,9 @@ color: #fff;
         <div class="row">
           <div class="col-md-3 col-sm-3" >
             <ul class="topsocial">
-              <li><a href="https://www.facebook.com/taekwondoindiaofficial" class="fb" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
-              <!-- <li><a href="index-two.html#" class="tw"><i class="fab fa-twitter" target="_blank" rel="noopener noreferrer"></i></a></li> -->
-              <li><a href="https://www.instagram.com/taekwondoindia/" class="insta" target="_blank" rel="noopener noreferrer"> <i class="fab fa-instagram" ></i></a></li>
-              <!-- <li><a href="index-two.html#" class="in" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"> </i></a></li>
-              <li><a href="index-two.html#" class="yt" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a></li> -->
-              <li style="color:rgb(230, 34, 64); margin-left:10px;" > Top News
-              </li>
+              <li><a href="https://www.facebook.com/taekwondoindiaofficial" class="fb" target="_blank" rel="noopener noreferrer" aria-label="India Taekwondo on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="sr-only">India Taekwondo on Facebook</span></a></li>
+              <li><a href="https://www.instagram.com/taekwondoindia/" class="insta" target="_blank" rel="noopener noreferrer" aria-label="India Taekwondo on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i><span class="sr-only">India Taekwondo on Instagram</span></a></li>
+              <li style="color:rgb(230, 34, 64); margin-left:10px;">Top News</li>
             </ul>
           </div>
           <div class="col-md-9 col-sm-9">
@@ -113,10 +110,11 @@ color: #fff;
       <div class="container">
         <div class="row align-items-center">
           <div class="col-md-2 col-sm-5">
-            @if ($defaults)
-            <div><a href="{{ url('/') }}"><img src="{{ $defaults->logo }}" style="width: 150px" alt="India Taekwondo" class="mt-1"></a></div>
+            @if ($defaults && !empty($defaults->logo))
+            @php $headerLogo = \App\Services\WebpImageService::attrs($defaults->logo, 150, 150); @endphp
+            <div><a href="{{ url('/') }}" aria-label="India Taekwondo Home"><img src="{{ $headerLogo['src'] }}" style="width: 150px; height: auto;" width="{{ $headerLogo['width'] }}" height="{{ $headerLogo['height'] }}" alt="India Taekwondo Logo" class="mt-1" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='{{ $headerLogo['fallback'] }}';"></a></div>
             @else
-            <div><a href="{{ url('/') }}"><img src="" style="width: 75px" alt="India Taekwondo" class="mt-1"></a></div>
+            <div><a href="{{ url('/') }}" aria-label="India Taekwondo Home"><span class="font-weight-bold">India Taekwondo</span></a></div>
             @endif
           </div>
           <div class="col-md-10 col-sm-7">

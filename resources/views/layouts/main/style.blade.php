@@ -12,14 +12,6 @@
 <link rel="stylesheet" href="{{ url('css/fontawesome.css') }}">
 <link rel="stylesheet" href="{{ url('css/owl.carousel.min.css') }}">
 <link rel="stylesheet" href="{{ url('css/prettyPhoto.css') }}">
-<!-- <link rel="stylesheet" href="{{ url('css/normalize.css') }}">
-<link rel="stylesheet" href="{{ url('css/main.css') }}">
-<link rel="stylesheet" href="{{ url('css/jquery.steps.css') }}"> -->
-<!--Rev Slider Start-->
-<link rel="stylesheet" href="{{ url('js/rev-slider/css/settings.css') }}"  type='text/css' media='all' />
-<link rel="stylesheet" href="{{ url('js/rev-slider/css/layers.css') }}"  type='text/css' media='all' />
-<link rel="stylesheet" href="{{ url('js/rev-slider/css/navigation.css') }}"  type='text/css' media='all' />
-<!--Rev Slider End-->
 @if(\Request::is('image_gallery*'))
 <!--Nano GALLERY plugins start-->
 <link rel='stylesheet' href='{{ url('nanogallery/css/nanogallery2.min.css') }}' type='text/css' media='all'>
@@ -71,39 +63,21 @@
     
 @endif
 <style>
-  .a-tfi {
-    overflow: hidden;
-   text-overflow: ellipsis;
-   display: -webkit-box;
-   -webkit-line-clamp: 4; /* number of lines to show */
-   -webkit-box-orient: vertical;
+.a-tfi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
 }
-.slider-descrip{
+.slider-descrip {
   word-wrap: normal;
 }
-.gradient{
-    background: rgb(232,31,62);
-    background: linear-gradient(180deg, rgba(232,31,62,1) 0%, rgba(232,31,62,1) 12%, rgba(94,22,48,1) 50%, rgba(0,11,48,0.011642156862745057) 100%);"
+.gradient {
+  background: rgb(232,31,62);
+  background: linear-gradient(180deg, rgba(232,31,62,1) 0%, rgba(232,31,62,1) 12%, rgba(94,22,48,1) 50%, rgba(0,11,48,0.011642156862745057) 100%);
 }
-
-
-<style>
-    .a-tfi {
-      overflow: hidden;
-     text-overflow: ellipsis;
-     display: -webkit-box;
-     -webkit-line-clamp: 4; /* number of lines to show */
-     -webkit-box-orient: vertical;
-  }
-  .slider-descrip{
-    word-wrap: normal;
-  }
-  .gradient{
-      background: rgb(232,31,62);
-      background: linear-gradient(180deg, rgba(232,31,62,1) 0%, rgba(232,31,62,1) 12%, rgba(94,22,48,1) 50%, rgba(0,11,48,0.011642156862745057) 100%);"
-  }
-
-  </style>
+</style>
   <!--  // style for notification after sending email -->
   <style>
    #snackbar {

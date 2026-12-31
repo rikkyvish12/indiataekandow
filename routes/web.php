@@ -74,6 +74,9 @@ Route::get('/halloffame',[App\Http\Controllers\MainPagesController::class, 'hall
 Route::get('/halloffame/{awardname}',[App\Http\Controllers\MainPagesController::class, 'halloffamedetails']);
 Route::get('/antidoping',[App\Http\Controllers\MainPagesController::class, 'antidoping']);
 Route::get('/contact',[App\Http\Controllers\MainPagesController::class, 'contact']);
+Route::view('/privacy-policy', 'pages.main.legal_policy', ['policyKey' => 'privacy'])->name('policy.privacy');
+Route::view('/terms-and-conditions', 'pages.main.legal_policy', ['policyKey' => 'terms'])->name('policy.terms');
+Route::view('/refund-policy', 'pages.main.legal_policy', ['policyKey' => 'refund'])->name('policy.refund');
 // Route::get('education/{educationName}',[App\Http\Controllers\MainPagesController::class, 'education']);
 Route::get('/education',[App\Http\Controllers\MainPagesController::class, 'education']);
 
