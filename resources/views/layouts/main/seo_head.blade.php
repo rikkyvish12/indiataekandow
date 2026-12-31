@@ -14,7 +14,10 @@
 <meta name="theme-color" content="#0f1f3d">
 <meta name="geo.region" content="IN">
 <meta name="geo.placename" content="India">
+<meta property="article:published_time" content="2023-09-06T00:00:00+05:30">
+<meta property="article:modified_time" content="{{ now()->setTimezone('Asia/Kolkata')->startOfDay()->toIso8601String() }}">
 <link rel="canonical" href="{{ $seo['canonical'] }}">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
 <link rel="alternate" hreflang="en-IN" href="{{ $seo['canonical'] }}">
 <link rel="alternate" hreflang="x-default" href="{{ $seo['canonical'] }}">
 <link rel="alternate" type="text/markdown" title="India Taekwondo LLM Knowledge Index" href="{{ url('/llms.txt') }}">

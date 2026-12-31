@@ -4,13 +4,23 @@
     <div class="partner-logos gradient">
       <div class="container">
         <div class="row">
+          @php
+            $partnerLogos = [
+              ['file' => 'images/sitelogos1.png', 'alt' => 'World Taekwondo Official Partner'],
+              ['file' => 'images/sitelogos2.png', 'alt' => 'WT Asia Partner'],
+              ['file' => 'images/sitelogos3.png', 'alt' => 'Indian Olympic Association Partner'],
+              ['file' => 'images/sitelogos4.png', 'alt' => 'National Sports Partner'],
+              ['file' => 'images/sitelogos5.png', 'alt' => 'India Taekwondo Technical Partner'],
+              ['file' => 'images/sitelogos6.png', 'alt' => 'India Taekwondo Championship Partner'],
+            ];
+          @endphp
           <ul class="row">
-            <li class="col-md-2 col-sm-2"> <img src="{{ url('images/sitelogos1.png') }}" alt="Emeric Technologies"> </li>
-            <li class="col-md-2 col-sm-2"> <img src="{{ url('images/sitelogos2.png') }}" alt="Emeric Technologies"></li>
-            <li class="col-md-2 col-sm-2"><img src="{{ url('images/sitelogos3.png') }}" alt="Emeric Technologies"></li>
-            <li class="col-md-2 col-sm-2"><img src="{{ url('images/sitelogos4.png') }}" alt="Emeric Technologies"></li>
-            <li class="col-md-2 col-sm-2"><img src="{{ url('images/sitelogos5.png') }}" alt="Emeric Technologies"></li>
-            <li class="col-md-2 col-sm-2"><img src="{{ url('images/sitelogos6.png') }}" alt="Emeric Technologies"> </li>
+            @foreach ($partnerLogos as $pl)
+              @php $pImg = \App\Services\WebpImageService::attrs($pl['file'], 160, 80); @endphp
+              <li class="col-md-2 col-sm-2">
+                <img src="{{ $pImg['src'] }}" alt="{{ $pl['alt'] }}" width="{{ $pImg['width'] }}" height="{{ $pImg['height'] }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='{{ $pImg['fallback'] }}';">
+              </li>
+            @endforeach
           </ul>
         </div>
       </div>
@@ -25,17 +35,17 @@
           @if ($profile)
           <div class="col-lg-4 col-sm-6">
             <div class="footer-widget about-widget">
-              <h4 class="text-dark">About {{ str_ireplace('Indiataekwondo', 'India Taekwondo', $profile->title) }}</h4>
-              <p class="a-tfi"> {{ $profile->smallDescription }}</p>
-              <a href="{{ url('taekwondo') }}" class="read-about">More About</a>
+              <h3 id="footer-about" class="text-dark footer-widget-heading">About {{ str_ireplace('Indiataekwondo', 'India Taekwondo', $profile->title) }}</h3>
+              <p class="a-tfi">{{ $profile->smallDescription }}</p>
+              <a href="{{ url('taekwondo') }}" class="read-about">More About India Taekwondo</a>
             </div>
           </div>
           @else
           <div class="col-lg-4 col-sm-6">
-            <div class="footer-widget about-widget ">
-              <h4>About </h4>
-              <p class="a-tfi"></p>
-              <a href="{{ url('taekwondo') }}" class="read-about">More About</a>
+            <div class="footer-widget about-widget">
+              <h3 id="footer-about" class="text-dark footer-widget-heading">About India Taekwondo</h3>
+              <p class="a-tfi">Official national governing body for Olympic and Para Taekwondo in India.</p>
+              <a href="{{ url('taekwondo') }}" class="read-about">More About India Taekwondo</a>
             </div>
           </div>
           @endif
@@ -44,57 +54,39 @@
           <!--Footer Widget Start-->
           <div class="col-lg-3 col-sm-6">
             <div class="footer-widget">
-              <h4 class="text-dark">Resources</h4>
+              <h3 id="footer-resources" class="text-dark footer-widget-heading">Resources</h3>
               <ul class="quick-links">
-                <li><a href="{{ url('/taekwondo') }}"><i class="fas fa-angle-double-right"></i> About Us </a></li>
-                <li><a href="index-two.html#"><i class="fas fa-angle-double-right"></i> Terms And Conditions</a></li>
-                <li><a href="index-two.html#"><i class="fas fa-angle-double-right"></i> Privacy Policy</a></li>
-                <li><a href="index-two.html#"><i class="fas fa-angle-double-right"></i> Refund Policy</a></li>
-                <li><a href="{{ url('contact') }}"><i class="fas fa-angle-double-right"></i> Contact Us</a></li>
-                 {{-- <li><a href="index-two.html#"><i class="fas fa-angle-double-right"></i> Statistics</a></li>
-                <li><a href="index-two.html#"><i class="fas fa-angle-double-right"></i> Contact us</a></li> --}}
+                <li><a href="{{ url('/taekwondo') }}"><i class="fas fa-angle-double-right" aria-hidden="true"></i> About India Taekwondo</a></li>
+                <li><a href="{{ url('/terms-and-conditions') }}"><i class="fas fa-angle-double-right" aria-hidden="true"></i> Terms and Conditions</a></li>
+                <li><a href="{{ url('/privacy-policy') }}"><i class="fas fa-angle-double-right" aria-hidden="true"></i> Privacy Policy</a></li>
+                <li><a href="{{ url('/refund-policy') }}"><i class="fas fa-angle-double-right" aria-hidden="true"></i> Refund Policy</a></li>
+                <li><a href="{{ url('/contact') }}"><i class="fas fa-angle-double-right" aria-hidden="true"></i> Contact Us</a></li>
               </ul>
             </div>
           </div>
           <!--Footer Widget End-->
           <!--Footer Widget Start-->
-          {{-- <div class="col-lg-3 col-sm-6">
-            <div class="footer-widget">
-              <h4>Recent Instagram</h4>
-              <ul class="instagram">
-                <li><img src="{{ url('images/insta1.jpg') }}"></li>
-                <li><img src="{{ url('images/insta2.jpg') }}"></li>
-                <li><img src="{{ url('images/insta3.jpg') }}"></li>
-                <li><img src="{{ url('images/insta4.jpg') }}"></li>
-                <li><img src="{{ url('images/insta5.jpg') }}"></li>
-                <li><img src="{{ url('images/insta6.jpg') }}"></li>
-              </ul>
-            </div>
-          </div> --}}
-          <!--Footer Widget End-->
-          <!--Footer Widget Start-->
           <div class="col-lg-3 col-sm-6">
             <div class="footer-widget contact-widget">
-              <h4 class="text-dark">Contact Detail</h4>
+              <h3 id="footer-contact" class="text-dark footer-widget-heading">Contact Detail</h3>
               @if ($profile)
               <address>
                 <ul>
-                  <li><i class="fas fa-map-marker-alt"></i> {{ $profile->address }} </li>
-                  <li><i class="fas fa-phone"></i>{{ $profile->number }} </li>
-                  <li><i class="fas fa-envelope"></i> {{ $profile->email }} </li>
-                  <li><i class="fas fa-globe"></i><a href="https://www.taekwondoofindia.com "><i class="fas fa-angle-double-right"></i>www.taekwondoofindia.com</a></li>
+                  <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> {{ $profile->address }}</li>
+                  <li><i class="fas fa-phone" aria-hidden="true"></i> {{ $profile->number }}</li>
+                  <li><i class="fas fa-envelope" aria-hidden="true"></i> {{ $profile->email }}</li>
+                  <li><i class="fas fa-globe" aria-hidden="true"></i> <a href="https://indiataekwondo.com"><i class="fas fa-angle-double-right" aria-hidden="true"></i> indiataekwondo.com</a></li>
                 </ul>
-                </address>
-                @else
-                <address>
-                    <ul>
-                      <li><i class="fas fa-map-marker-alt"></i> </li>
-                      <li><i class="fas fa-phone"></i></li>
-                      <li><i class="fas fa-envelope"></i> </li>
-                      <li><i class="fas fa-globe"></i><a href="https://www.taekwondoofindia.com "><i class="fas fa-angle-double-right"></i>www.taekwondoofindia.com</a></li>
-                    </ul>
-                    </address>
-                @endif
+              </address>
+              @else
+              <address>
+                <ul>
+                  <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Mumbai, India</li>
+                  <li><i class="fas fa-envelope" aria-hidden="true"></i> indiataekwondo2020@gmail.com</li>
+                  <li><i class="fas fa-globe" aria-hidden="true"></i> <a href="https://indiataekwondo.com"><i class="fas fa-angle-double-right" aria-hidden="true"></i> indiataekwondo.com</a></li>
+                </ul>
+              </address>
+              @endif
             </div>
           </div>
           <!--Footer Widget End-->
@@ -135,22 +127,24 @@
         <div class="row">
           <div class="col-md-4">
             <ul class="topsocial">
-            <li ><a href="https://www.facebook.com/taekwondoindiaofficial" class="fb" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></li>
-              <!-- <li><a href="index-two.html#" class="tw"><i class="fab fa-twitter" target="_blank" rel="noopener noreferrer"></i></a></li> -->
-              <li><a href="https://www.instagram.com/taekwondoindia/" class="insta" target="_blank" rel="noopener noreferrer"> <i class="fab fa-instagram" ></i></a></li>
-              <!-- <li><a href="index-two.html#" class="in" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"> </i></a></li>
-              <li><a href="index-two.html#" class="yt" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a></li> -->
+              <li><a href="https://www.facebook.com/taekwondoindiaofficial" class="fb" target="_blank" rel="noopener noreferrer" aria-label="Follow India Taekwondo on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="sr-only">Follow India Taekwondo on Facebook</span></a></li>
+              <li><a href="https://www.instagram.com/taekwondoindia/" class="insta" target="_blank" rel="noopener noreferrer" aria-label="Follow India Taekwondo on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i><span class="sr-only">Follow India Taekwondo on Instagram</span></a></li>
             </ul>
           </div>
           <div class="col-md-4">
-            @if ($defaults)
-            <div class="flogo"> <a href="{{ url('/') }}"><img src="{{ $defaults->logo }}" alt="India Taekwondo" style="width: 50px"></a> </div>
-            @else
-            <div class="flogo"> <a href="{{ url('/') }}"><img src="" alt="India Taekwondo" style="width: 50px"></a> </div>
+            @if ($defaults && !empty($defaults->logo))
+            @php $footerLogo = \App\Services\WebpImageService::attrs($defaults->logo, 50, 50); @endphp
+            <div class="flogo">
+              <a href="{{ url('/') }}" aria-label="India Taekwondo Home">
+                <img src="{{ $footerLogo['src'] }}" alt="India Taekwondo Logo" width="50" height="50" loading="lazy" decoding="async" style="width: 50px; height: auto;" onerror="this.onerror=null;this.src='{{ $footerLogo['fallback'] }}';">
+              </a>
+            </div>
             @endif
           </div>
           <div class="col-md-4">
-            <p style="color: #999DA9; font-size: 15px; text-align:center;"> All Rights Reserved  © {{ now()->year }},  India Taekwondo</p>
+            <p style="color: #999DA9; font-size: 14px; text-align:center; margin-bottom:0;">
+              All Rights Reserved &copy; {{ now()->year }}, India Taekwondo &middot; Updated <time datetime="{{ now()->setTimezone('Asia/Kolkata')->toDateString() }}">{{ now()->setTimezone('Asia/Kolkata')->format('d M Y') }}</time>
+            </p>
           </div>
         </div>
       </div>
